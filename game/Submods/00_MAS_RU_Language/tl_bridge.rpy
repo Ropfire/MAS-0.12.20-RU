@@ -1143,6 +1143,37 @@ init 990 python in mas_ru_bridge:
             len(STATUS_INFO["warnings"]),
         )
 
+    def _clear_dummy_english_config():
+        """Prevent third-party submods setting config.language='english' from overriding _preferences.language."""
+        try:
+            known_langs = renpy.known_languages() if hasattr(renpy, "known_languages") else ()
+        except Exception:
+            known_langs = ()
+        if getattr(store.config, "language", None) == "english" and "english" not in known_langs:
+            store.config.language = None
+            return True
+        return False
+
+    if _clear_dummy_english_config():
+        _log("Cleared dummy config.language='english' to preserve user preference")
+
+    _orig_init_language = getattr(store, "_init_language", None)
+    if _orig_init_language is not None:
+        def _ru_init_language():
+            _clear_dummy_english_config()
+            prefs = getattr(store, "_preferences", None)
+            if prefs is not None and getattr(prefs, "language", None) == "english":
+                try:
+                    known_langs = renpy.known_languages() if hasattr(renpy, "known_languages") else ()
+                except Exception:
+                    known_langs = ()
+                if "english" not in known_langs:
+                    prefs.language = None
+            return _orig_init_language()
+
+        store._init_language = _ru_init_language
+        STATUS_INFO["hooks_applied"].append("store._init_language")
+
     # First launch: assign _preferences.language before renpy.translation.init_translation() runs
     normalize_legacy_persistent()
     _needs_initial_save = False
@@ -1155,6 +1186,13 @@ init 990 python in mas_ru_bridge:
                 _log("Initial language assignment failed: {0}".format(exc), is_warn=True)
         store.persistent._mas_ru_lang_initialized = True
         _needs_initial_save = True
+    elif getattr(getattr(store, "_preferences", None), "language", None) == "english":
+        try:
+            known_langs = renpy.known_languages() if hasattr(renpy, "known_languages") else ()
+        except Exception:
+            known_langs = ()
+        if "english" not in known_langs:
+            store._preferences.language = None
     # Apply fonts cleanly now (full style rebuild runs after init_translation / build_styles)
     apply_font_map(_is_ru())
     if _are_styles_ready():
