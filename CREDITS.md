@@ -14,7 +14,7 @@
 ## Открытые шрифты (`game/tl/russian/fonts/`)
 Все включённые кириллические шрифты имеют свободные лицензии (SIL OFL 1.1 / DejaVu-Vera) и сопровождаются текстами лицензий в `fonts/LICENSES/`:
 - **PT Mono** — ParaType (SIL OFL 1.1)
-- **DejaVu Sans, DejaVu Sans Mono, DejaVu Serif** — DejaVu Project (Bitstream Vera / Public Domain)
+- **DejaVu Sans, DejaVu Sans Mono** — DejaVu Project (Bitstream Vera / Public Domain)
 - **Bad Script** — Cyreal / Jovanny Lemonad (SIL OFL 1.1)
 - **Marck Script** — Denis Masharov (SIL OFL 1.1)
 - **Neucha** — Jovanny Lemonad (SIL OFL 1.1)

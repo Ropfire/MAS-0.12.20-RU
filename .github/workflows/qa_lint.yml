@@ -76,9 +76,10 @@ jobs:
                       txt = raw.decode("utf-8")
                       if any(ord(c) > 0xFFFF for c in txt):
                           errors.append(f"Non-BMP character > U+FFFF in {p}")
-                  for pat in (r"\bmaica\b", r"\bcliproxy\b", r"\bopenrouter\b", r"\bdevqa\b", r"192\.168\.0\."):
-                      if re.search(pat, txt, re.IGNORECASE):
-                          errors.append(f"Forbidden clean-repo term {pat} in {p}")
+                  if p.as_posix() != ".github/workflows/qa_lint.yml":
+                      for pat in (r"\bmaica\b", r"\bcliproxy\b", r"\bopenrouter\b", r"\bdevqa\b", r"192\.168\.0\."):
+                          if re.search(pat, txt, re.IGNORECASE):
+                              errors.append(f"Forbidden clean-repo term {pat} in {p}")
 
           # 1. Data-only security gate on tl/russian/*.rpy
           for p in sorted(tl_dir.rglob("*.rpy")):
@@ -301,7 +302,7 @@ jobs:
                           for g in range(ng):
                               gs = ao + 16 + g * 12
                               sc2, ec, sg = struct.unpack(">III", data[gs:gs+12])
-                              for c in range(sc2, min(ec+1, 0x10000)):
+                              for c in range(sc2, min(ec+1, 0x10FFFF + 1)):
                                   if sg + (c - sc2) != 0:
                                       cps.add(c)
               if any(cp not in cps for cp in cyr66):

@@ -596,10 +596,12 @@ init 990 python in mas_ru_bridge:
 
     def on_post_styles_start():
         """Apply deferred style-dependent hooks once build_styles() has completed."""
+        global _needs_initial_save
         if not _are_styles_ready():
             return
         _capture_orig_backup_styles()
         if _needs_initial_save and hasattr(renpy, "save_persistent"):
+            _needs_initial_save = False
             _run_step("initial_save_persistent", renpy.save_persistent)
         if not _is_ru():
             return
@@ -977,9 +979,24 @@ init 990 python in mas_ru_bridge:
     if _wu_ns is not None:
         _orig_win_notif = getattr(_wu_ns, "_tryShowNotification_Windows", None)
 
+        _notif_sub_state = {"active": False}
+
+        def _safe_substitute(val):
+            txt = _to_unicode(val)
+            if not txt:
+                return u""
+            try:
+                return _to_unicode(renpy.substitute(txt))
+            except Exception:
+                return txt
+
         def _clamp_notif(title, body):
-            t = _to_unicode(renpy.substitute(_to_unicode(title)))
-            b = _to_unicode(renpy.substitute(_to_unicode(body)))
+            if _notif_sub_state["active"]:
+                t = _to_unicode(title)
+                b = _to_unicode(body)
+            else:
+                t = _safe_substitute(title)
+                b = _safe_substitute(body)
             if len(t) > 60:
                 t = t[:57] + u"..."
             if len(b) > 240:
@@ -1040,12 +1057,17 @@ init 990 python in mas_ru_bridge:
             _orig_mas_display_notif = store.mas_display_notif
 
             def _ru_mas_display_notif(title, body, group=None, skip_checks=False):
-                tl_title = _to_unicode(renpy.substitute(_to_unicode(title))) if title else u""
+                tl_title = _safe_substitute(title) if title else u""
                 if isinstance(body, (list, tuple)):
-                    tl_body = [_to_unicode(renpy.substitute(_to_unicode(x))) for x in body]
+                    tl_body = [_safe_substitute(x) for x in body]
                 else:
-                    tl_body = _to_unicode(renpy.substitute(_to_unicode(body))) if body else u""
-                return _orig_mas_display_notif(tl_title, tl_body, group=group, skip_checks=skip_checks)
+                    tl_body = _safe_substitute(body) if body else u""
+                prev_active = _notif_sub_state["active"]
+                _notif_sub_state["active"] = True
+                try:
+                    return _orig_mas_display_notif(tl_title, tl_body, group=group, skip_checks=skip_checks)
+                finally:
+                    _notif_sub_state["active"] = prev_active
 
             store.mas_display_notif = _ru_mas_display_notif
             if hasattr(store, "display_notif"):
@@ -1195,7 +1217,7 @@ screen mas_extramenu_area():
 
         # close button
         textbutton _("Close"):
-            area (60, 596, 120, 35)
+            area (60, 596, 152 if _preferences.language == "russian" else 120, 35)
             style "hkb_button"
             action Jump("mas_extra_menu_close")
 
