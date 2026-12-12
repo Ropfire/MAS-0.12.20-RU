@@ -1,0 +1,15 @@
+# Compiled Ren'Py & Python bytecode (forbidden in clean source repo)
+*.rpyc
+*.pyc
+*.pyo
+__pycache__/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+log/
+saves/
+errors.txt
+traceback.txt
+log.txt

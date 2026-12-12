@@ -1,0 +1,3 @@
+M+ FONTS PROJECT (mplus-2p-regular.ttf, mplus-1mn-medium.ttf)
+Already bundled with Monika After Story (game/mod_assets/font/).
+License: Unlimited permission to use, copy, and distribute (M+ Fonts License).

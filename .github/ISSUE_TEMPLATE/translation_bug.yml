@@ -1,0 +1,61 @@
+name: Ошибка перевода или интерфейса (Translation / UI Bug)
+description: Сообщить об опечатке, непереведённом фрагменте, съехавшем тексте или ошибке локализации
+title: "[RU Bug] "
+labels: ["bug", "translation"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия релиза локализации
+      description: Укажите точную версию из архива или Settings -> Submods
+      placeholder: "0.12.20-ru.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: package_type
+    attributes:
+      label: Способ установки
+      options:
+        - MAS_v0.12.20-ru.1_Universal.zip
+        - MAS_v0.12.20-ru.1_LangPack.zip
+        - MAS_v0.12.20-ru.1_Android-Pack.zip (MASL)
+        - Другое
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Windows
+        - Linux / Steam Deck
+        - macOS
+        - Android (MASL)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы
+      description: Опишите, где встретилась ошибка (название темы, меню или мини-игра), и приложите точную цитату.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи (при вылете / traceback.txt)
+      description: Убедитесь, что перед публикацией вы удалили своё имя пользователя или личные пути из лога!
+
+  - type: checkboxes
+    id: safety_checks
+    attributes:
+      label: Чек-лист перед отправкой (PII & сохранения)
+      options:
+        - label: Я НЕ прикладывал(а) файл `persistent` или личные данные (имя пользователя ОС / точные пути).
+          required: true
+        - label: Я проверил(а), воспроизводится ли ошибка без сторонних сабмодов.
+          required: false

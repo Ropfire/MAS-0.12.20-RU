@@ -1,0 +1,15 @@
+MAS 0.12.20 RU — Russian Localization for Monika After Story
+================================================================
+
+This localization project is strictly non-commercial fan work created in
+compliance with Team Salvato's IP Guidelines (http://teamsalvato.com/ip-guidelines/).
+
+Original Works & Upstream Credits:
+- Doki Doki Literature Club! (c) Team Salvato. All original DDLC assets
+  belong to Team Salvato.
+- Monika After Story (v0.12.20) (c) MonikaModDev Contributors.
+- MAS 0.12.20 Russian Localization (`game/tl/russian/` & `game/Submods/00_MAS_RU_Language/`)
+  is licensed under the Apache License, Version 2.0.
+- Bundled Cyrillic Fonts in `game/tl/russian/fonts/` are distributed under
+  the SIL Open Font License (OFL 1.1) and the Bitstream Vera / DejaVu License;
+  full font license texts are preserved in `game/tl/russian/fonts/LICENSES/`.

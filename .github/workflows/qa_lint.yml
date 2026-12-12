@@ -1,0 +1,361 @@
+name: MAS RU Localization QA
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  qa-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full MAS RU data-only security gate, dual AST, TTF glyph & wordlist audit
+        run: |
+          python - << 'PY'
+          import ast, re, struct, sys, warnings
+          from pathlib import Path
+
+          root = Path(".")
+          tl_dir = root / "game" / "tl" / "russian"
+          submod_dir = root / "game" / "Submods" / "00_MAS_RU_Language"
+          errors = []
+
+          placeholder_re = re.compile(r"(?<!\[)\[([^\[\]]+)\]")
+          link_re = re.compile(r"\{a=([^}]+)\}")
+          say_hdr_re = re.compile(r"^translate\s+russian\s+([A-Za-z0-9_]+)\s*:\s*$")
+          str_hdr_re = re.compile(r"^translate\s+russian\s+strings\s*:\s*$")
+          say_line_re = re.compile(
+              r'^    (?:(extend)\s+|([A-Za-z_]\w*)(?:\s+([A-Za-z0-9_]+(?:\s+[A-Za-z0-9_]+)*))?\s+)?'
+              r'"((?:\\.|[^"\\])*)"(?:\s+(nointeract|multiple=\d+|with\s+\w+))*\s*(?:#.*)?$'
+          )
+          voice_re = re.compile(r'^    voice\s+"((?:\\.|[^"\\])*)"\s*$')
+          old_re = re.compile(r'^    old\s+"((?:\\.|[^"\\])*)"\s*$')
+          new_re = re.compile(r'^    new\s+"((?:\\.|[^"\\])*)"\s*$')
+
+          def ex_ph(s):
+              res = []
+              for raw in placeholder_re.findall(s):
+                  b = raw.split("!")[0]
+                  if b in (
+                      "(u'ы' if starting_cards > 1 else u'а')",
+                      "(u'ами' if starting_cards > 1 else u'ой')",
+                  ):
+                      b = "('s' if starting_cards > 1 else '')"
+                  res.append(b)
+              return sorted(res)
+
+          def unq(s):
+              try:
+                  with warnings.catch_warnings():
+                      warnings.simplefilter("ignore", SyntaxWarning)
+                      val = ast.literal_eval('"' + s + '"')
+                  return val if isinstance(val, str) else s
+              except Exception:
+                  return s
+
+          seen_olds, seen_ids = {}, {}
+          for p in sorted(root.rglob("*")):
+              if not p.is_file() or p.parts[0] == ".git":
+                  continue
+              if p.suffix in (".rpyc", ".pyc", ".pyo"):
+                  errors.append(f"Compiled file forbidden: {p}")
+              if p.suffix in (".rpy", ".py", ".md", ".txt", ".yml", ".yaml", ".json"):
+                  raw = p.read_bytes()
+                  if raw.startswith(b"\xef\xbb\xbf"):
+                      errors.append(f"UTF-8 BOM forbidden: {p}")
+                  txt = raw.decode("utf-8", errors="ignore")
+                  if p.suffix in (".rpy", ".txt", ".md", ".yml", ".yaml", ".json"):
+                      txt = raw.decode("utf-8")
+                      if any(ord(c) > 0xFFFF for c in txt):
+                          errors.append(f"Non-BMP character > U+FFFF in {p}")
+                  for pat in (r"\bmaica\b", r"\bcliproxy\b", r"\bopenrouter\b", r"\bdevqa\b", r"192\.168\.0\."):
+                      if re.search(pat, txt, re.IGNORECASE):
+                          errors.append(f"Forbidden clean-repo term {pat} in {p}")
+
+          # 1. Data-only security gate on tl/russian/*.rpy
+          for p in sorted(tl_dir.rglob("*.rpy")):
+              mode, q, p_old, in_ml = "", [], "", False
+              for lno, line in enumerate(p.read_text("utf-8").splitlines(), 1):
+                  if in_ml:
+                      if '"""' in line:
+                          in_ml = False
+                      continue
+                  if '"""' in line:
+                      if not line.lstrip().startswith(("#", "old ", "new ")):
+                          errors.append(f"{p}:{lno}: Triple-quoted statement forbidden")
+                      if line.count('"""') % 2 == 1:
+                          in_ml = True
+                      continue
+                  st = line.strip()
+                  if not st:
+                      continue
+                  if st.startswith("#"):
+                      if mode == "dialogue":
+                          m = say_line_re.match("    " + st[1:].lstrip())
+                          if m:
+                              q.append(unq(m.group(4)))
+                      continue
+                  if not line.startswith(" "):
+                      q.clear()
+                      p_old = ""
+                      if str_hdr_re.match(line):
+                          mode = "strings"
+                          continue
+                      mh = say_hdr_re.match(line)
+                      if mh and mh.group(1) not in ("python", "style", "transform", "screen", "init", "label"):
+                          bid = mh.group(1)
+                          if bid in seen_ids:
+                              errors.append(f"{p}:{lno}: Duplicate block ID {bid}")
+                          seen_ids[bid] = p
+                          mode = "dialogue"
+                          continue
+                      errors.append(f"{p}:{lno}: Forbidden top-level statement {line!r}")
+                      mode = ""
+                      continue
+                  if mode == "strings":
+                      mo = old_re.match(line)
+                      if mo:
+                          if mo.group(1) in seen_olds:
+                              errors.append(f"{p}:{lno}: Duplicate old string")
+                          seen_olds[mo.group(1)] = p
+                          p_old = mo.group(1)
+                          continue
+                      mn = new_re.match(line)
+                      if mn and p_old != "":
+                          ou, nu = unq(p_old), unq(mn.group(1))
+                          if (
+                              ex_ph(ou) != ex_ph(nu)
+                              or sorted(link_re.findall(ou)) != sorted(link_re.findall(nu))
+                              or ("{nw}" in ou) != ("{nw}" in nu)
+                              or ("{fast}" in ou) != ("{fast}" in nu)
+                          ):
+                              errors.append(f"{p}:{lno}: Placeholder/link/{{nw}}/{{fast}} mismatch")
+                          op_s = re.sub(r"\[[^\[\]]+\]|\{[^}]+\}", " ", ou).strip()
+                          np_s = re.sub(r"\[[^\[\]]+\]|\{[^}]+\}", " ", nu).strip()
+                          if len(op_s) <= 30 and len(np_s) > int(len(op_s) * 2.8) + 25 and p.name != "poems_strings.rpy":
+                              errors.append(f"{p}:{lno}: Suspected shifted string translation")
+                          p_old = ""
+                          continue
+                      errors.append(f"{p}:{lno}: Forbidden string line {st!r}")
+                      continue
+                  if mode == "dialogue":
+                      ms = say_line_re.match(line)
+                      if ms:
+                          ru = unq(ms.group(4))
+                          if q:
+                              eu = q.pop(0)
+                              if (
+                                  ex_ph(eu) != ex_ph(ru)
+                                  or sorted(link_re.findall(eu)) != sorted(link_re.findall(ru))
+                                  or ("{nw}" in eu) != ("{nw}" in ru)
+                                  or ("{fast}" in eu) != ("{fast}" in ru)
+                              ):
+                                  errors.append(f"{p}:{lno}: Dialogue placeholder/link/{{nw}}/{{fast}} mismatch")
+                          continue
+                      if voice_re.match(line) or st in ("pass", "nvl clear"):
+                          continue
+                      errors.append(f"{p}:{lno}: Forbidden dialogue statement {st!r}")
+                      continue
+                  errors.append(f"{p}:{lno}: Orphan statement {st!r}")
+
+          # 2. Dual Py2.7/Py3 AST checks on 00_MAS_RU_Language/*.rpy
+          def extract_py_blocks(txt):
+              lines = txt.splitlines()
+              blocks, i = [], 0
+              py_hdr = re.compile(r"^(\s*)(?:init\s+[-\d]+\s+)?python(?:\s+early|\s+hide|\s+in\s+\w+)*\s*:")
+              while i < len(lines):
+                  m = py_hdr.match(lines[i])
+                  if m:
+                      base = len(m.group(1))
+                      sl = i + 2
+                      body = []
+                      i += 1
+                      while i < len(lines):
+                          ln = lines[i]
+                          if not ln.strip():
+                              body.append("")
+                              i += 1
+                              continue
+                          if len(ln) - len(ln.lstrip(" ")) <= base:
+                              break
+                          body.append(ln)
+                          i += 1
+                      ne = [len(b) - len(b.lstrip(" ")) for b in body if b.strip()]
+                      if ne:
+                          mi = min(ne)
+                          blocks.append((sl, "\n".join(b[mi:] if len(b) >= mi else "" for b in body)))
+                      continue
+                  st = lines[i].lstrip(" ")
+                  if st.startswith("$ "):
+                      blocks.append((i + 1, st[2:]))
+                  i += 1
+              return blocks
+
+          for fn in ("00_tl_early.rpy", "tl_bridge.rpy"):
+              txt = (submod_dir / fn).read_text("utf-8")
+              for pat, msg in [
+                  (r"\bur['\"]", "Py2 ur'...'"),
+                  (r"\.(?:iteritems|itervalues|iterkeys)\(", "Py2 .iter*()"),
+                  (r"\basync\s+def\b|\bawait\b|\bpathlib\b", "Py3 async/pathlib"),
+                  (r"\bos\.system\s*\(", "os.system()"),
+                  (r"except\s+[A-Za-z0-9_.]+\s*,\s*[A-Za-z_]", "Py2 except E, e:"),
+                  (r"^\s*import\s+renpy(?:\s|$|,)", "import renpy shadows renpy.exports"),
+                  (r"\bxrange\s*\(", "Py2 xrange"),
+                  (r"isinstance\s*\([^,]+,\s*(?:\([^)]*\bstr\b|\bstr\b)", "bare str in isinstance"),
+                  (r"\.keys\(\)\s*\[", ".keys()[idx]"),
+              ]:
+                  if re.search(pat, txt, re.MULTILINE):
+                      errors.append(f"{fn}: forbids {msg}")
+              for sl, code in extract_py_blocks(txt):
+                  try:
+                      tr = ast.parse(code, filename=fn)
+                  except SyntaxError as exc:
+                      errors.append(f"{fn}:{sl}: Python AST error: {exc.msg}")
+                      continue
+                  for node in ast.walk(tr):
+                      if isinstance(node, ast.JoinedStr):
+                          errors.append(f"{fn}:{sl}: forbids f-strings")
+                      elif isinstance(node, ast.FunctionDef) and (node.returns is not None or any(a.annotation is not None for a in node.args.args)):
+                          errors.append(f"{fn}:{sl}: forbids type annotations")
+                      elif isinstance(node, ast.Name) and node.id in ("unicode", "basestring"):
+                          errors.append(f"{fn}:{sl}: forbids bare {node.id}")
+
+          # 3. Fonts, LICENSES/, case-sensitive paths, 13 required keys, cmap 4+12, banned names
+          fonts_dir = tl_dir / "fonts"
+          lic_dir = fonts_dir / "LICENSES"
+          if not lic_dir.is_dir() or not any(p.is_file() and p.stat().st_size > 20 for p in lic_dir.iterdir()):
+              errors.append("Missing or empty font license files in fonts/LICENSES/")
+          bridge_txt = (submod_dir / "tl_bridge.rpy").read_text("utf-8")
+          refs = sorted(set(re.findall(r'"(tl/russian/fonts/[^"]+\.(?:ttf|otf))"', bridge_txt, re.I)))
+          req_keys = (
+              "gui/font/Aller_Rg.ttf", "gui/font/F25_Bank_Printer.ttf", "gui/font/Halogen.ttf",
+              "gui/font/RifficFree-Bold.ttf", "gui/font/Vera.ttf", "gui/font/VerilySerifMono.otf",
+              "gui/font/m1.TTF", "gui/font/n1.ttf", "gui/font/s1.ttf",
+              "gui/font/y1.ttf", "gui/font/y2.ttf", "gui/font/y3.ttf",
+              "mod_assets/font/m1_fixed.ttf",
+          )
+          for rk in req_keys:
+              if f'"{rk}"' not in bridge_txt:
+                  errors.append(f"tl_bridge.rpy missing required font spec key: {rk}")
+
+          def exists_case(rel):
+              cur = root / "game"
+              for part in rel.split("/"):
+                  if not cur.is_dir():
+                      return False
+                  ch = {c.name: c for c in cur.iterdir()}
+                  if part not in ch:
+                      return False
+                  cur = ch[part]
+              return cur.is_file()
+
+          for rel in refs:
+              if not exists_case(rel):
+                  errors.append(f"Case-sensitive missing font: game/{rel}")
+          ref_names = {Path(r).name for r in refs}
+          cyr66 = [0x0401, 0x0451] + list(range(0x0410, 0x0450))
+          typo = [0x00AB, 0x00BB, 0x2014, 0x2116]
+          banned_names = ("aller", "riffic", "halogen", "verily", "f25 bank", "microsoft", "monotype", "adobe systems", "double alex", "s-core", "paratype inc., 2001", "rotonda")
+          for fp in sorted(fonts_dir.glob("*")):
+              if not fp.is_file() or fp.suffix.lower() not in (".ttf", ".otf"):
+                  continue
+              if fp.name not in ref_names:
+                  errors.append(f"Unused font file in fonts/: {fp.name}")
+              data = fp.read_bytes()
+              nt = struct.unpack(">H", data[4:6])[0]
+              tbl = {data[12+i*16:16+i*16].decode("latin1"): struct.unpack(">II", data[20+i*16:28+i*16]) for i in range(nt)}
+              cps = set()
+              if "cmap" in tbl:
+                  co = tbl["cmap"][0]
+                  for i in range(struct.unpack(">H", data[co+2:co+4])[0]):
+                      ao = co + struct.unpack(">I", data[co+8+i*8:co+12+i*8])[0]
+                      fmt = struct.unpack(">H", data[ao:ao+2])[0]
+                      if fmt == 4:
+                          sc = struct.unpack(">H", data[ao+6:ao+8])[0] // 2
+                          eo, so, do, ro_off = ao+14, ao+14+sc*2+2, ao+14+sc*4+2, ao+14+sc*6+2
+                          for s in range(sc):
+                              ec, sc2 = struct.unpack(">H", data[eo+s*2:eo+s*2+2])[0], struct.unpack(">H", data[so+s*2:so+s*2+2])[0]
+                              delta = struct.unpack(">h", data[do+s*2:do+s*2+2])[0]
+                              ro = struct.unpack(">H", data[ro_off+s*2:ro_off+s*2+2])[0]
+                              if sc2 == 0xFFFF and ec == 0xFFFF:
+                                  continue
+                              for c in range(sc2, ec+1):
+                                  if ro == 0:
+                                      gid = (c + delta) & 0xFFFF
+                                  else:
+                                      go = ro_off + s*2 + ro + (c - sc2)*2
+                                      rv = struct.unpack(">H", data[go:go+2])[0] if go+2 <= len(data) else 0
+                                      gid = (rv + delta) & 0xFFFF if rv else 0
+                                  if gid != 0:
+                                      cps.add(c)
+                      elif fmt == 12:
+                          ng = struct.unpack(">I", data[ao+12:ao+16])[0]
+                          for g in range(ng):
+                              gs = ao + 16 + g * 12
+                              sc2, ec, sg = struct.unpack(">III", data[gs:gs+12])
+                              for c in range(sc2, min(ec+1, 0x10000)):
+                                  if sg + (c - sc2) != 0:
+                                      cps.add(c)
+              if any(cp not in cps for cp in cyr66):
+                  errors.append(f"Font {fp.name} missing Cyrillic glyphs")
+              if any(cp not in cps for cp in typo):
+                  errors.append(f"Font {fp.name} missing typography glyphs")
+              if fp.name in {"DejaVuSans.ttf", "DejaVuSans-Bold.ttf", "DejaVuSansMono.ttf", "DejaVuSansMono-Bold.ttf"} and 0x21B5 not in cps:
+                  errors.append(f"Font {fp.name} missing U+21B5")
+              names_joined = ""
+              if "name" in tbl:
+                  no, _ = tbl["name"]
+                  nc, so = struct.unpack(">HH", data[no+2:no+6])
+                  parts = []
+                  for idx in range(nc):
+                      rec = no + 6 + idx * 12
+                      pid, _, _, _, ln, off = struct.unpack(">HHHHHH", data[rec:rec+12])
+                      raw_n = data[no+so+off:no+so+off+ln]
+                      try:
+                          parts.append(raw_n.decode("utf-16-be" if pid in (0, 3) else "latin1", errors="ignore"))
+                      except Exception:
+                          pass
+                  names_joined = " | ".join(parts).lower()
+              for b in banned_names:
+                  if b in names_joined:
+                      errors.append(f"Font {fp.name} contains banned name marker: {b}")
+
+          # 4. Hangman wordlists + Win32 notification quip limits
+          hm_re = re.compile(r"^[а-яё]+$")
+          for hm in ("easy_words_ru.txt", "MASpoemwords_ru.txt", "1000poemwords_ru.txt"):
+              rel = f"tl/russian/hangman/{hm}"
+              if not exists_case(rel):
+                  errors.append(f"Missing Hangman list: game/{rel}")
+                  continue
+              seen_w = set()
+              for lno, raw_l in enumerate((root / "game" / rel).read_text("utf-8").splitlines(), 1):
+                  ln = raw_l.strip()
+                  if not ln or ln.startswith("#"):
+                      continue
+                  parts = ln.split(",")
+                  w = parts[0].strip()
+                  if len(parts) != 5 or not hm_re.match(w) or w in seen_w:
+                      errors.append(f"{hm}:{lno}: Invalid or duplicate Hangman word {w!r}")
+                  seen_w.add(w)
+          for lname in ("RU_WIN_QUIPS", "RU_OTHER_QUIPS"):
+              m = re.search(rf"{lname}\s*=\s*\[\n(.*?)\n\s*\]", bridge_txt, re.DOTALL)
+              qs = re.findall(r'u?"([^"]+)"', m.group(1)) if m else []
+              if not qs:
+                  errors.append(f"tl_bridge.rpy missing or empty {lname}")
+              for q in qs:
+                  if len(q) > 240 or '\\"' in q:
+                      errors.append(f"{lname} quip violates length/quote rule: {q[:40]}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"CI checks passed: {len(seen_ids)} dialogue blocks, {len(seen_olds)} strings, {len(refs)} font refs.")
+          PY
