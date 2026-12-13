@@ -159,7 +159,7 @@ translate russian mas_song_merry_christmas_baby_fdab25ad:
 translate russian mas_song_merry_christmas_baby_ad89d52e:
 
     # m "{i}~For everything that you give me~{/i}"
-    m "{i}~For everything that you give me~{/i}"
+    m "{i}~За всё то, что ты даришь мне~{/i}"
 
 # game/script-songs.rpy:492
 translate russian mas_song_merry_christmas_baby_089d03e8:
@@ -171,7 +171,7 @@ translate russian mas_song_merry_christmas_baby_089d03e8:
 translate russian mas_song_merry_christmas_baby_a869ea3e:
 
     # m 3ekbsu "{i}~Merry Christmas, honey~{/i}"
-    m 3ekbsu "{i}~За всё то, что дал мне~{/i}"
+    m 3ekbsu "{i}~Счастливого Рождества, дорогуша~{/i}"
 
 # game/script-songs.rpy:510
 translate russian mas_song_this_christmas_kiss_b6bc5f66:
@@ -207,13 +207,13 @@ translate russian mas_song_this_christmas_kiss_455f3b18:
 translate russian mas_song_this_christmas_kiss_e6ac04e7:
 
     # m 1hub "{i}~Two turtle doves,{w=0.2} they call us~{/i}"
-    m 1hub "{i}~Two turtle doves,{w=0.2} they call us~{/i}"
+    m 1hub "{i}~Две горлицы,{w=0.2} как они нас называют~{/i}"
 
 # game/script-songs.rpy:516
 translate russian mas_song_this_christmas_kiss_f95124fc:
 
     # m 1duo "{i}~We fall in love,{w=0.2} in looove~{/i}"
-    m 1duo "{i}~Две горлицы,{w=0.2} как они нас называют~{/i}"
+    m 1duo "{i}~Мы влюбляемся,{w=0.2} влюбляемся~{/i}"
 
 # game/script-songs.rpy:517
 translate russian mas_song_this_christmas_kiss_211b8ba8:
@@ -255,25 +255,25 @@ translate russian mas_song_this_christmas_kiss_f829bb75:
 translate russian mas_song_lover_boy_c27dd49c:
 
     # m 1dso "{i}~I can dim the lights and sing you songs full of sad things~{/i}"
-    m 1dso "{i}~I can dim the lights and sing you songs full of sad things~{/i}"
+    m 1dso "{i}~Я могу приглушить свет и спеть тебе песни, полные печали~{/i}"
 
 # game/script-songs.rpy:540
 translate russian mas_song_lover_boy_6dc063f8:
 
     # m 4hub "{i}~We can do the tango just for two~{/i}"
-    m 4hub "{i}~We can do the tango just for two~{/i}"
+    m 4hub "{i}~Мы можем станцевать танго только вдвоём~{/i}"
 
 # game/script-songs.rpy:541
 translate russian mas_song_lover_boy_0c0718fe:
 
     # m "{i}~I can serenade and gently play on your heart strings~{/i}"
-    m "{i}~I can serenade and gently play on your heart strings~{/i}"
+    m "{i}~Я могу спеть серенаду и нежно сыграть на струнах твоего сердца~{/i}"
 
 # game/script-songs.rpy:542
 translate russian mas_song_lover_boy_2be8d206:
 
     # m 4dso "{i}~Be a Valentino just for you~{/i}"
-    m 4dso "{i}~Be a Valentino just for you~{/i}"
+    m 4dso "{i}~Быть Валентино только для тебя~{/i}"
 
 # game/script-songs.rpy:543
 translate russian mas_song_lover_boy_e6f89ce6:
@@ -369,31 +369,31 @@ translate russian mas_song_aries_f2fe3ea2:
 translate russian mas_song_need_you_f3020152:
 
     # m 1esd "{i}~Please remember how I feel about you~{/i}"
-    m 1esd "{i}~Please remember how I feel about you~{/i}"
+    m 1esd "{i}~Пожалуйста, помни о моих чувствах к тебе~{/i}"
 
 # game/script-songs.rpy:607
 translate russian mas_song_need_you_bdd3ff25:
 
     # m 3dkd "{i}~I could never really live without you~{/i}"
-    m 3dkd "{i}~I could never really live without you~{/i}"
+    m 3dkd "{i}~Я бы никогда не смогла жить без тебя~{/i}"
 
 # game/script-songs.rpy:608
 translate russian mas_song_need_you_6183facf:
 
     # m 3ekd "{i}~So, come on back and see~{/i}"
-    m 3ekd "{i}~So, come on back and see~{/i}"
+    m 3ekd "{i}~Так что вернись и посмотри~{/i}"
 
 # game/script-songs.rpy:609
 translate russian mas_song_need_you_b9a4793c:
 
     # m 3eka "{i}~Just what you mean to me~{/i}"
-    m 3eka "{i}~Just what you mean to me~{/i}"
+    m 3eka "{i}~Что ты значишь для меня~{/i}"
 
 # game/script-songs.rpy:610
 translate russian mas_song_need_you_77ce1a13:
 
     # m 2dku "{i}~I need you~{/i}"
-    m 2dku "{i}~I need you~{/i}"
+    m 2dku "{i}~Я нуждаюсь в тебе~{/i}"
 
 # game/script-songs.rpy:611
 translate russian mas_song_need_you_34373b72:
@@ -411,25 +411,25 @@ translate russian mas_song_need_you_1c8206d1:
 translate russian mas_song_i_will_af811c97:
 
     # m 1dso "{i}~Who knows how long I've loved you?~{/i}"
-    m 1dso "{i}~Who knows how long I've loved you?~{/i}"
+    m 1dso "{i}~Кто знает, как долго я люблю тебя?~{/i}"
 
 # game/script-songs.rpy:630
 translate russian mas_song_i_will_d51b6903:
 
     # m "{i}~You know I love you still~{/i}"
-    m "{i}~You know I love you still~{/i}"
+    m "{i}~Ты знаешь, я всё ещё люблю тебя~{/i}"
 
 # game/script-songs.rpy:631
 translate russian mas_song_i_will_841f998f:
 
     # m 2lksdla "{i}~Will I wait a lonely lifetime?~{/i}"
-    m 2lksdla "{i}~Will I wait a lonely lifetime?~{/i}"
+    m 2lksdla "{i}~Неужели мне ждать в одиночестве всю жизнь?~{/i}"
 
 # game/script-songs.rpy:632
 translate russian mas_song_i_will_997d5d2d:
 
     # m 2hub "{i}~If you want me to I will~{/i}"
-    m 2hub "{i}~If you want me to I will~{/i}"
+    m 2hub "{i}~Если захочешь — я буду ждать~{/i}"
 
 # game/script-songs.rpy:633
 translate russian mas_song_i_will_5cf78b5d:
@@ -447,25 +447,25 @@ translate russian mas_song_i_will_65c100dd:
 translate russian mas_song_belong_together_fccd7e1f:
 
     # m 1dso "{i}~You're mine~{/i}"
-    m 1dso "{i}~You're mine~{/i}"
+    m 1dso "{i}~Ты только мой~{/i}"
 
 # game/script-songs.rpy:652
 translate russian mas_song_belong_together_cc227c16:
 
     # m 1hub "{i}~And we belong together~{/i}"
-    m 1hub "{i}~And we belong together~{/i}"
+    m 1hub "{i}~И мы принадлежим друг другу~{/i}"
 
 # game/script-songs.rpy:653
 translate russian mas_song_belong_together_6785dd5f:
 
     # m 3hub "{i}~Yes, we belong together~{/i}"
-    m 3hub "{i}~Yes, we belong together~{/i}"
+    m 3hub "{i}~Да, мы принадлежим друг другу~{/i}"
 
 # game/script-songs.rpy:654
 translate russian mas_song_belong_together_fad75cbe:
 
     # m 3dso "{i}~For eternity~{/i}"
-    m 3dso "{i}~For eternity~{/i}"
+    m 3dso "{i}~Навечно~{/i}"
 
 # game/script-songs.rpy:655
 translate russian mas_song_belong_together_32d97b48:
@@ -561,49 +561,49 @@ translate russian mas_song_everythings_alright_8b796330:
 translate russian mas_song_your_song_fc8ab7f1:
 
     # m 1dso "{i}~My gift is my song~{/i}"
-    m 1dso "{i}~My gift is my song~{/i}"
+    m 1dso "{i}~Мой подарок — эта песня~{/i}"
 
 # game/script-songs.rpy:703
 translate russian mas_song_your_song_54e8fd15:
 
     # m "{i}~And this one's for you~{/i}"
-    m "{i}~And this one's for you~{/i}"
+    m "{i}~И она — для тебя~{/i}"
 
 # game/script-songs.rpy:704
 translate russian mas_song_your_song_38517d89:
 
     # m 1hub "{i}~And you can tell everybody this is your song~{/i}"
-    m 1hub "{i}~And you can tell everybody this is your song~{/i}"
+    m 1hub "{i}~И ты можешь всем сказать, что это твоя песня~{/i}"
 
 # game/script-songs.rpy:705
 translate russian mas_song_your_song_a039af37:
 
     # m "{i}~It may be quite simple but now that it's done~{/i}"
-    m "{i}~It may be quite simple but now that it's done~{/i}"
+    m "{i}~Пусть она совсем простая, но теперь она готова~{/i}"
 
 # game/script-songs.rpy:706
 translate russian mas_song_your_song_6358f168:
 
     # m 2hubsb "{i}~I hope you don't mind~{/i}"
-    m 2hubsb "{i}~I hope you don't mind~{/i}"
+    m 2hubsb "{i}~Надеюсь, ты не против~{/i}"
 
 # game/script-songs.rpy:707
 translate russian mas_song_your_song_5788185c:
 
     # m 2hubfb "{i}~I hope you don't mind~{/i}"
-    m 2hubfb "{i}~I hope you don't mind~{/i}"
+    m 2hubfb "{i}~Надеюсь, ты не против~{/i}"
 
 # game/script-songs.rpy:708
 translate russian mas_song_your_song_9c27b2a3:
 
     # m 2hub "{i}~That I put down in words~{/i}"
-    m 2hub "{i}~That I put down in words~{/i}"
+    m 2hub "{i}~Что я вложила в эти слова~{/i}"
 
 # game/script-songs.rpy:709
 translate russian mas_song_your_song_a3b48d6c:
 
     # m 1dso "{i}~How wonderful life is while you're in the world~{/i}"
-    m 1dso "{i}~How wonderful life is while you're in the world~{/i}"
+    m 1dso "{i}~Как прекрасна жизнь, пока ты есть в этом мире~{/i}"
 
 # game/script-songs.rpy:710
 translate russian mas_song_your_song_e6f89ce6:
@@ -627,25 +627,25 @@ translate russian mas_song_your_song_7d764fd6:
 translate russian mas_song_with_you_e03ec5f4:
 
     # m 1dso "{i}~If somebody tries to take my place~{/i}"
-    m 1dso "{i}~If somebody tries to take my place~{/i}"
+    m 1dso "{i}~Если кто-то попытается занять моё место~{/i}"
 
 # game/script-songs.rpy:730
 translate russian mas_song_with_you_c50783b2:
 
     # m 1hub "{i}~Let's pretend we just can't see their face~{/i}"
-    m 1hub "{i}~Let's pretend we just can't see their face~{/i}"
+    m 1hub "{i}~Притворимся, что мы их даже не замечаем~{/i}"
 
 # game/script-songs.rpy:731
 translate russian mas_song_with_you_eb76178b:
 
     # m 3hub "{i}~In this world there's nothing I would rather do~{/i}"
-    m 3hub "{i}~In this world there's nothing I would rather do~{/i}"
+    m 3hub "{i}~В этом мире нет ничего, чего бы я хотела сильнее~{/i}"
 
 # game/script-songs.rpy:732
 translate russian mas_song_with_you_2a54dcf4:
 
     # m 3dso "{i}~'Cause I'm happy just to dance with you~{/i}"
-    m 3dso "{i}~'Cause I'm happy just to dance with you~{/i}"
+    m 3dso "{i}~Ведь я счастлива просто танцевать с тобой~{/i}"
 
 # game/script-songs.rpy:733
 translate russian mas_song_with_you_013650ec:
@@ -663,19 +663,19 @@ translate russian mas_song_with_you_3201a8bc:
 translate russian mas_song_dream_1bef9a56:
 
     # m 1dso "{i}~When I feel blue in the night~{/i}"
-    m 1dso "{i}~When I feel blue in the night~{/i}"
+    m 1dso "{i}~Когда мне грустно по ночам~{/i}"
 
 # game/script-songs.rpy:752
 translate russian mas_song_dream_367eb83c:
 
     # m "{i}~And I need you to hold me tight~{/i}"
-    m "{i}~And I need you to hold me tight~{/i}"
+    m "{i}~И мне так нужно, чтобы ты крепко меня обнял~{/i}"
 
 # game/script-songs.rpy:753
 translate russian mas_song_dream_719dcb3d:
 
     # m 2hub "{i}~Whenever I want you, all I have to do is dream~{/i}"
-    m 2hub "{i}~Whenever I want you, all I have to do is dream~{/i}"
+    m 2hub "{i}~Когда мне не хватает тебя — стоит лишь закрыть глаза и мечтать~{/i}"
 
 # game/script-songs.rpy:754
 translate russian mas_song_dream_c87526b3:
@@ -2499,7 +2499,7 @@ translate russian mas_song_cant_help_falling_in_love_8c1b01d3:
 translate russian mas_song_cant_help_falling_in_love_long_58839c98:
 
     # m 1ekbfb "{cps=16}{i}~For I can't help{w=0.3} falling in love{w=0.5} with{w=0.5} you~{/i}{/cps}"
-    m 1ekbfb "{cps=16}{i}~For I can't help{w=0.3} falling in love{w=0.5} with{w=0.5} you~{/i}{/cps}"
+    m 1ekbfb "{cps=16}{i}~Ведь я не могу{w=0.3} не влюбиться{w=0.5} в{w=0.5} тебя~{/i}{/cps}"
 
 # game/script-songs.rpy:1426
 translate russian mas_song_cant_help_falling_in_love_second_verse_28c02eca:
@@ -2535,7 +2535,7 @@ translate russian mas_song_cant_help_falling_in_love_second_verse_c12deae4:
 translate russian mas_song_cant_help_falling_in_love_third_verse_24381382:
 
     # m 1dud "{cps=16}{i}~Take my hand~{/i}{/cps}"
-    m 1dud "{cps=16}{i}~Возьми моб руку~{/i}{/cps}"
+    m 1dud "{cps=16}{i}~Возьми мою руку~{/i}{/cps}"
 
 # game/script-songs.rpy:1435
 translate russian mas_song_cant_help_falling_in_love_third_verse_1d6ca79d:
@@ -2547,7 +2547,7 @@ translate russian mas_song_cant_help_falling_in_love_third_verse_1d6ca79d:
 translate russian mas_song_cant_help_falling_in_love_third_verse_4451c41a:
 
     # m 1dud "{cps=16}{i}~For I can't help{w=0.3} falling in love with you~{/i}{/cps}"
-    m 1dud "{cps=16}{i}~For I can't help{w=0.3} falling in love with you~{/i}{/cps}"
+    m 1dud "{cps=16}{i}~Ведь я не могу{w=0.3} не любить тебя~{/i}{/cps}"
 
 # game/script-songs.rpy:1453
 translate russian mas_song_lamour_toujours_1f56fbf4:
@@ -4185,7 +4185,7 @@ translate russian mas_monika_plays_or_c7ed69e2:
 translate russian mas_monika_plays_or_ab4cd128:
 
     # m 1eka "{i}{cps=18}Just move your hand,{w=0.45} {/cps}{cps=20}write the way into [gen] heart{w=1.40}{/cps}{/i}{nw}"
-    m 1eka "{i}{cps=18}Just move your hand,{w=0.45} {/cps}{cps=20}write the way into [gen] heart{w=1.40}{/cps}{/i}{nw}"
+    m 1eka "{i}{cps=18}Двигай рукой,{w=0.45} {/cps}{cps=20}найди дорогу прямо к [gen!t] сердцу{w=1.40}{/cps}{/i}{nw}"
 
 # game/script-songs.rpy:2245
 translate russian mas_monika_plays_or_bec544cf:
@@ -4209,7 +4209,7 @@ translate russian mas_monika_plays_or_77d8fae5:
 translate russian mas_monika_plays_or_20705a9c:
 
     # m 1eua "{i}{cps=15}Have I found{w=0.5} {/cps}{cps=15}everybody a fun assignment{w=0.30} {/cps}{cps=12}to do today{w=4.20}{/cps}{/i}{nw}"
-    m 1eua "{i}{cps=15}Have I found{w=0.5} {/cps}{cps=15}everybody a fun assignment{w=0.30} {/cps}{cps=12}to do today{w=4.20}{/cps}{/i}{nw}"
+    m 1eua "{i}{cps=15}Нашла ли я{w=0.5} {/cps}{cps=15}для всех весёлое занятие{w=0.30} {/cps}{cps=12}на сегодня?{w=4.20}{/cps}{/i}{nw}"
 
 # game/script-songs.rpy:2251
 translate russian mas_monika_plays_or_b8c282fd:

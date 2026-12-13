@@ -1982,6 +1982,15 @@ translate russian strings:
     old "Can you halp me?"
     new "Памагити?"
 
+    old "her"
+    new "её"
+
+    old "his"
+    new "его"
+
+    old "their"
+    new "их"
+
     old "Compliments..."
     new "Комплименты..."
 
