@@ -1539,7 +1539,7 @@ translate russian mas_d25_gift_starter_04df8a93:
 translate russian mas_d25_gift_connector_bd3a67da:
 
     # m 1hub "[picked_quip]"
-    m 1hub "[picked_quip]"
+    m 1hub "[picked_quip!t]"
 
 # game/script-holidays.rpy:2505
 translate russian mas_d25_gift_connector_217a70d0:

@@ -1263,7 +1263,7 @@ translate russian mas_unlock_piano_b6443a7e:
 translate russian mas_random_limit_reached_693cff22:
 
     # m 1eka "[limit_quip]"
-    m 1eka "[limit_quip]"
+    m 1eka "[limit_quip!t]"
 
 # game/script-story-events.rpy:1085
 translate russian mas_random_limit_reached_ad50edba:

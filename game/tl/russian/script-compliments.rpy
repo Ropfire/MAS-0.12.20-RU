@@ -63,7 +63,7 @@ translate russian mas_compliment_beautiful_3_75854caf:
 translate russian mas_compliment_beautiful_3_34d15f71:
 
     # m 5hubfb "[beautiful_quip]"
-    m 5hubfb "[beautiful_quip]"
+    m 5hubfb "[beautiful_quip!t]"
 
 # game/script-compliments.rpy:198
 translate russian mas_compliment_eyes_2_dd78edbb:
@@ -123,7 +123,7 @@ translate russian mas_compliment_eyes_3_f8931356:
 translate russian mas_compliment_eyes_3_56ed5f12:
 
     # m 2ekbfb "[eyes_quip]"
-    m 2ekbfb "[eyes_quip]"
+    m 2ekbfb "[eyes_quip!t]"
 
 # game/script-compliments.rpy:254
 translate russian mas_compliment_goodmood_2_7a22f637:
@@ -309,7 +309,7 @@ translate russian mas_compliment_awesome_3_1dbd6298:
 translate russian mas_compliment_awesome_3_332aba7b:
 
     # m 1eub "[awesome_quip]"
-    m 1eub "[awesome_quip]"
+    m 1eub "[awesome_quip!t]"
 
 # game/script-compliments.rpy:362
 translate russian mas_compliment_intelligent_2_ef8d60ea:
@@ -369,7 +369,7 @@ translate russian mas_compliment_intelligent_3_75854caf:
 translate russian mas_compliment_intelligent_3_159a68dc:
 
     # m 1hub "[intelligent_quip]"
-    m 1hub "[intelligent_quip]"
+    m 1hub "[intelligent_quip!t]"
 
 # game/script-compliments.rpy:416
 translate russian mas_compliment_hair_2_798b5d19:
@@ -447,7 +447,7 @@ translate russian mas_compliment_hair_3_69783e6b:
 translate russian mas_compliment_hair_3_8803349c:
 
     # m 1hubfb "[hair_quip]"
-    m 1hubfb "[hair_quip]"
+    m 1hubfb "[hair_quip!t]"
 
 # game/script-compliments.rpy:459
 translate russian mas_compliment_hair_3_8734c583:
@@ -459,7 +459,7 @@ translate russian mas_compliment_hair_3_8734c583:
 translate russian mas_compliment_hair_3_b9fb9a5d:
 
     # m 1hubfb "[ponytail_quip]"
-    m 1hubfb "[ponytail_quip]"
+    m 1hubfb "[ponytail_quip!t]"
 
 # game/script-compliments.rpy:482
 translate russian mas_compliment_fit_2_e94f85fe:
@@ -537,7 +537,7 @@ translate russian mas_compliment_fit_3_2f70ef16:
 translate russian mas_compliment_fit_3_cf051ed3:
 
     # m 7hub "[fitness_quip]"
-    m 7hub "[fitness_quip]"
+    m 7hub "[fitness_quip!t]"
 
 # game/script-compliments.rpy:531
 translate russian mas_compliment_thanks_7990b1f2:
@@ -669,7 +669,7 @@ translate russian mas_compliment_smile_3_d5ec42a2:
 translate russian mas_compliment_smile_3_f2c23065:
 
     # m 1hua "[smile_quip]"
-    m 1hua "[smile_quip]"
+    m 1hua "[smile_quip!t]"
 
 # game/script-compliments.rpy:601
 translate russian mas_compliment_smile_3_e221e094:
@@ -819,7 +819,7 @@ translate russian mas_compliment_cute_3_7ae0aa44:
 translate russian mas_compliment_cute_3_95e4a101:
 
     # m 1hubfa "[cute_quip]"
-    m 1hubfa "[cute_quip]"
+    m 1hubfa "[cute_quip!t]"
 
 # game/script-compliments.rpy:709
 translate russian mas_compliment_chess_44a1fcbf:
@@ -1263,7 +1263,7 @@ translate russian mas_compliment_thinking_of_you_3_9c837714:
 translate russian mas_compliment_thinking_of_you_3_f21ac8d6:
 
     # m 3hubfb "[thinking_of_you_quip]"
-    m 3hubfb "[thinking_of_you_quip]"
+    m 3hubfb "[thinking_of_you_quip!t]"
 
 # game/script-compliments.rpy:942
 translate russian mas_compliment_humor_2_19428ff1:
@@ -1347,7 +1347,7 @@ translate russian mas_compliment_humor_3_f8931356:
 translate russian mas_compliment_humor_3_418dc515:
 
     # m 1hubsu "[humor_quip]"
-    m 1hubsu "[humor_quip]"
+    m 1hubsu "[humor_quip!t]"
 
 # game/script-compliments.rpy:1059
 translate russian mas_compliment_missed_154bd938:
@@ -1773,19 +1773,19 @@ translate russian mas_compliment_outfit_repeat_f8931356:
 translate russian mas_compliment_outfit_repeat_42161b2c:
 
     # m 3hubsb "[cosplay_quip]"
-    m 3hubsb "[cosplay_quip]"
+    m 3hubsb "[cosplay_quip!t]"
 
 # game/script-compliments.rpy:1334
 translate russian mas_compliment_outfit_repeat_c81bc28b:
 
     # m 3hubsb "[clothes_quip]"
-    m 3hubsb "[clothes_quip]"
+    m 3hubsb "[clothes_quip!t]"
 
 # game/script-compliments.rpy:1345
 translate russian mas_compliment_outfit_repeat_ff19453f:
 
     # m 2kubsu "[lingerie_quip]"
-    m 2kubsu "[lingerie_quip]"
+    m 2kubsu "[lingerie_quip!t]"
 
 # game/script-compliments.rpy:1347
 translate russian mas_compliment_outfit_repeat_3ba2bf78:
@@ -1797,7 +1797,7 @@ translate russian mas_compliment_outfit_repeat_3ba2bf78:
 translate russian mas_compliment_outfit_repeat_70446118:
 
     # m 3hubsb "[other_quip]"
-    m 3hubsb "[other_quip]"
+    m 3hubsb "[other_quip!t]"
 
 translate russian strings:
 

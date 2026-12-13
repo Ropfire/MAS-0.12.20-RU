@@ -8169,7 +8169,7 @@ translate russian monika_love_ed7642ca:
 translate russian monika_love_0e20d7f7:
 
     # m "[love_quip]"
-    m "[love_quip]"
+    m "[love_quip!t]"
 
 # game/script-topics.rpy:3990
 translate russian monika_ilym_fight_loop_53556be9:

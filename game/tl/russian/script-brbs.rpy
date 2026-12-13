@@ -447,7 +447,7 @@ translate russian monika_idle_game_f73a0b32:
 translate russian monika_idle_game_skip_intro_2b3a7e04:
 
     # m 3hub "[gaming_quip]"
-    m 3hub "[gaming_quip]"
+    m 3hub "[gaming_quip!t]"
 
 # game/script-brbs.rpy:516
 translate russian monika_idle_game_skip_intro_182a978e:

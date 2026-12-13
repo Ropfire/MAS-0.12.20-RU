@@ -87,13 +87,13 @@ translate russian mas_pong_dlg_winner_046f1f31:
 translate russian mas_pong_dlg_winner_5a639edf:
 
     # m 2rkc "[menu_response]"
-    m 2rkc "[menu_response]"
+    m 2rkc "[menu_response!t]"
 
 # game/pong.rpy:654
 translate russian mas_pong_dlg_winner_ab7e9a4c:
 
     # m "[menu_response]{fast}" nointeract
-    m "[menu_response]{fast}" nointeract
+    m "[menu_response!t]{fast}" nointeract
 
 # game/pong.rpy:658
 translate russian mas_pong_dlg_winner_8dbe9ee3:

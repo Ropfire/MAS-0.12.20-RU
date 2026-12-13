@@ -15,7 +15,7 @@ translate russian monika_short_stories_menu_51483964:
 translate russian mas_story_begin_b26f2657:
 
     # m 3eua "[story_begin_quip]"
-    m 3eua "[story_begin_quip]"
+    m 3eua "[story_begin_quip!t]"
 
 # game/script-stories.rpy:273
 translate russian mas_story_begin_457306b2:
@@ -27,7 +27,7 @@ translate russian mas_story_begin_457306b2:
 translate russian mas_scary_story_setup_b26f2657:
 
     # m 3eua "[story_begin_quip]"
-    m 3eua "[story_begin_quip]"
+    m 3eua "[story_begin_quip!t]"
 
 # game/script-stories.rpy:317
 translate russian mas_scary_story_setup_457306b2:
