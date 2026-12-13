@@ -2871,7 +2871,7 @@ translate russian mas_scary_story_mujina_cb5fe030:
 translate russian mas_scary_story_mujina_4972fe4c:
 
     # m 2tub "The salesman responded, 'Oh, you mean like this?'"
-    m 2tub "The salesman responded, 'Oh, you mean like this?'"
+    m 2tub "Торговец ответил: «О, вы имеете в виду вот так?»"
 
 # game/script-stories.rpy:1265
 translate russian mas_scary_story_mujina_78c38ea8:

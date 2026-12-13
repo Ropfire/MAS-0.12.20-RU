@@ -423,13 +423,13 @@ translate russian monika_change_player_nicknames_460397c4:
 translate russian mas_player_nickname_loop_bb34c753:
 
     # m 1eua "[dlg_line]{nw}"
-    m 1eua "[dlg_line]{nw}"
+    m 1eua "[dlg_line!t]{nw}"
 
 # game/script-affection.rpy:3097
 translate russian mas_player_nickname_loop_6959599a:
 
     # m "[dlg_line]{fast}" nointeract
-    m "[dlg_line]{fast}" nointeract
+    m "[dlg_line!t]{fast}" nointeract
 
 # game/script-affection.rpy:3120
 translate russian mas_player_nickname_loop_name_enter_skip_loop_d543b2c4:
@@ -513,7 +513,7 @@ translate russian mas_player_nickname_loop_name_enter_skip_loop_09b1193f:
 translate russian mas_player_nickname_loop_name_enter_skip_loop_4769bb40:
 
     # m 3eub "[dlg_line]"
-    m 3eub "[dlg_line]"
+    m 3eub "[dlg_line!t]"
 
 # game/script-affection.rpy:3170
 translate russian mas_affection_upsetwarn_eb5d7e63:

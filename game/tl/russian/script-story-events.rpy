@@ -57,7 +57,7 @@ translate russian mas_gender_584c3b31:
 translate russian mas_gender_104e323d:
 
     # m 2eud "Oh? So you're a girl?"
-    m 2eud "Oh? So you're a girl?"
+    m 2eud "О? Так ты девушка?"
 
 # game/script-story-events.rpy:43
 translate russian mas_gender_8214875c:
@@ -261,7 +261,7 @@ translate russian mas_gender_redo_same_93c6b802:
 translate russian mas_gender_redo_same_c50e0ced:
 
     # m 3eka "It doesn't matter what your body looks like, so as long as you say you're a [gender_var], you're a [gender_var] to me, all right?"
-    m 3eka "Не имеет значения, как выглядит твоё тело, так что пока ты говоришь, что ты [gender_var], то ты [gender_var] парень, ведь так?"
+    m 3eka "Не имеет значения, как выглядит твоё тело, так что пока ты говоришь, что ты [gender_var!t], то для меня ты — [gender_var!t], ведь так?"
 
 # game/script-story-events.rpy:181
 translate russian mas_gender_redo_same_d43a3139:
@@ -297,13 +297,13 @@ translate russian mas_gender_redo_neither_same_87f287eb:
 translate russian mas_gender_trans_47a0cbe1:
 
     # m 3eub "[menu_question]{nw}"
-    m 3eub "[menu_question]{nw}"
+    m 3eub "[menu_question!t]{nw}"
 
 # game/script-story-events.rpy:202
 translate russian mas_gender_trans_812c461b:
 
     # m "[menu_question]{fast}" nointeract
-    m "[menu_question]{fast}" nointeract
+    m "[menu_question!t]{fast}" nointeract
 
 # game/script-story-events.rpy:521
 translate russian mas_player_name_enter_name_loop_48ef2008:
@@ -3345,7 +3345,7 @@ translate russian mas_islands_reset_493aac64:
 translate russian mas_islands_reset_8a281ff9:
 
     # m 1dsc "Okay, just give me a second.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
-    m 1dsc "Okay, just give me a second.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+    m 1dsc "Хорошо, дай мне секунду.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
 
 # game/script-story-events.rpy:2624
 translate russian mas_islands_reset_22f47070:

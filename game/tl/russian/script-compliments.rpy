@@ -1503,7 +1503,7 @@ translate russian mas_compliment_spending_time_2_76bdf457:
 translate russian mas_compliment_spending_time_2_95ffb1f2:
 
     # m 2dkb "Having someone who keeps me company[dlg_line]...{w=0.3}{nw}"
-    m 2dkb "Иметь кого-то, кто составляет мне компанию[dlg_line]...{w=0.3} {nw}"
+    m 2dkb "Иметь кого-то, кто составляет мне компанию[dlg_line!t]...{w=0.3} {nw}"
 
 # game/script-compliments.rpy:1171
 translate russian mas_compliment_spending_time_2_f4ec84c9:

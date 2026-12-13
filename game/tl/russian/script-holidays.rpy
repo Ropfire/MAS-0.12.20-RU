@@ -327,7 +327,7 @@ translate russian greeting_o31_rin_44c57143:
 translate russian greeting_o31_rin_6b2b6faf:
 
     # m "Oh shoot! [title_cased_hes] here!"
-    m "Ой, чёрт! Вот и [title_cased_hes]!"
+    m "Ой, чёрт! Вот и [title_cased_hes!t]!"
 
 # game/script-holidays.rpy:967
 translate russian greeting_o31_rin_d0c7bbd3:
@@ -1911,13 +1911,13 @@ translate russian mas_d25_monika_christmas_d68c0e32:
 translate russian mas_d25_monika_christmas_d4b40c84:
 
     # m 1lkbsa "Maybe it's just the snow[dlg_var]..."
-    m 1lkbsa "Возможно, дело в снеге[dlg_var]..."
+    m 1lkbsa "Возможно, дело просто в снеге[dlg_var!t]..."
 
 # game/script-holidays.rpy:2837
 translate russian mas_d25_monika_christmas_d83b7cfe:
 
     # m 1lkbsa "Maybe it's [dlg_var]just the holiday season..."
-    m 1lkbsa "Возможно, [dlg_var] что сегодня праздник..."
+    m 1lkbsa "Возможно, дело [dlg_var!t]в праздничном настроении..."
 
 # game/script-holidays.rpy:2839
 translate russian mas_d25_monika_christmas_8e580a96:
@@ -2811,7 +2811,7 @@ translate russian monika_aiwfc_429f6db6:
 translate russian monika_aiwfc_song_dbfed81a:
 
     # m 1eub "{i}{cps=9}I don't want{/cps}{cps=20} a lot{/cps}{cps=11} for Christmas{w=0.09}{/cps}{/i}{nw}"
-    m 1eub "{i}{cps=9}I don't want{/cps}{cps=20} a lot{/cps}{cps=11} for Christmas{w=0.09}{/cps}{/i}{nw}"
+    m 1eub "{i}{cps=9}Мне не нужно{/cps}{cps=20} многого{/cps}{cps=11} на Рождество{w=0.09}{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3419
 translate russian monika_aiwfc_song_4987625e:
@@ -2835,13 +2835,13 @@ translate russian monika_aiwfc_song_05fff7eb:
 translate russian monika_aiwfc_song_36a70d7f:
 
     # m 1eub "{i}{cps=10}I don't need{/cps}{cps=20} to hang{/cps}{cps=9} my stocking{/cps}{/i}{nw}"
-    m 1eub "{i}{cps=10}I don't need{/cps}{cps=20} to hang{/cps}{cps=9} my stocking{/cps}{/i}{nw}"
+    m 1eub "{i}{cps=10}Мне не нужно{/cps}{cps=20} вешать{/cps}{cps=9} свой чулок{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3424
 translate russian monika_aiwfc_song_2f773c13:
 
     # m 1eua "{i}{cps=9}There{/cps}{cps=15} upon{/cps}{cps=7} the fireplace{/cps}{/i}{nw}"
-    m 1eua "{i}{cps=9}There{/cps}{cps=15} upon{/cps}{cps=7} the fireplace{/cps}{/i}{nw}"
+    m 1eua "{i}{cps=9}Туда,{/cps}{cps=15} прямо{/cps}{cps=7} на камин{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3425
 translate russian monika_aiwfc_song_c233c5a0:
@@ -2853,7 +2853,7 @@ translate russian monika_aiwfc_song_c233c5a0:
 translate russian monika_aiwfc_song_f70673bd:
 
     # m 4hub "{i}{cps=8}With{/cps}{cps=15} a toy{/cps}{cps=8} on Christmas Day{w=0.35}{/cps}{/i}{nw}"
-    m 4hub "{i}{cps=8}With{/cps}{cps=15} a toy{/cps}{cps=8} on Christmas Day{w=0.35}{/cps}{/i}{nw}"
+    m 4hub "{i}{cps=8}С{/cps}{cps=15} игрушкой{/cps}{cps=8} в Рождество{w=0.35}{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3428
 translate russian monika_aiwfc_song_309b5fc9:
@@ -2877,7 +2877,7 @@ translate russian monika_aiwfc_song_ece13da9:
 translate russian monika_aiwfc_song_a647afd6:
 
     # m 3hua "{i}{cps=8.5}All I want for Christmas{/cps}{/i}{nw}"
-    m 3hua "{i}{cps=8.5}All I want for Christmas{/cps}{/i}{nw}"
+    m 3hua "{i}{cps=8.5}Всё, что я хочу на Рождество —{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3432
 translate russian monika_aiwfc_song_e6b7bbb3:
@@ -2913,13 +2913,13 @@ translate russian monika_aiwfc_song_5f75e079:
 translate russian monika_aiwfc_song_138b73da:
 
     # m 3hubfb "{i}{cps=17}Underneath{/cps}{cps=11} the mistletoe{w=1}{/cps}{/i}{nw}"
-    m 3hubfb "{i}{cps=17}Underneath{/cps}{cps=11} the mistletoe{w=1}{/cps}{/i}{nw}"
+    m 3hubfb "{i}{cps=17}Под{/cps}{cps=11} веточкой омелы{w=1}{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3440
 translate russian monika_aiwfc_song_63e211a0:
 
     # m 2eua "{i}{cps=10}I{/cps}{cps=17} won't make{/cps}{cps=10} a list and send it{w=0.35}{/cps}{/i}{nw}"
-    m 2eua "{i}{cps=10}I{/cps}{cps=17} won't make{/cps}{cps=10} a list and send it{w=0.35}{/cps}{/i}{nw}"
+    m 2eua "{i}{cps=10}Я{/cps}{cps=17} не буду писать{/cps}{cps=10} список и слать его{w=0.35}{/cps}{/i}{nw}"
 
 # game/script-holidays.rpy:3441
 translate russian monika_aiwfc_song_07fac8a3:
@@ -5097,7 +5097,7 @@ translate russian monika_nye_year_review_9fee503c:
 translate russian monika_nye_year_review_863d9a17:
 
     # m 5ekbsa "Thank you for making last year [ending]."
-    m 5ekbsa "Спасибо тебе за то, что сделал прошлый год [ending]."
+    m 5ekbsa "Спасибо тебе за то, что сделал прошлый год [ending!t]."
 
 # game/script-holidays.rpy:4766
 translate russian monika_nye_year_review_9ea084f8:
@@ -6309,7 +6309,7 @@ translate russian mas_player_bday_other_holiday_7b9d0da0:
 translate russian mas_player_bday_other_holiday_fca2d319:
 
     # m 3rksdla "I hope you didn't think that just because your birthday falls on [holiday_var] that I'd forget about it..."
-    m 3rksdla "Надеюсь, ты не подумал, что я забыла о нём лишь потому, что твой день рождения совпал с [holiday_var]..."
+    m 3rksdla "Надеюсь, ты не подумал, что я забыла о нём лишь потому, что твой день рождения выпал на такой праздник, как [holiday_var!t]..."
 
 # game/script-holidays.rpy:5743
 translate russian mas_player_bday_other_holiday_7fce272f:

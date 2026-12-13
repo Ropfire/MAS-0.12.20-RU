@@ -14037,7 +14037,7 @@ translate russian monika_haterReaction_91847127:
 translate russian monika_haterReaction_912dd85b:
 
     # m "[menuOption]{fast}" nointeract
-    m "[menuOption]{fast}" nointeract
+    m "[menuOption!t]{fast}" nointeract
 
 # game/script-topics.rpy:5815
 translate russian monika_haterReaction_8ee2c3b6:
@@ -15285,13 +15285,13 @@ translate russian monika_penname_7fe5cfc3:
 translate russian penname_loop_ee5d0123:
 
     # m "[new_name_question]{nw}"
-    m "[new_name_question]{nw}"
+    m "[new_name_question!t]{nw}"
 
 # game/script-topics.rpy:6256
 translate russian penname_loop_3cf019a0:
 
     # m "[new_name_question]{fast}" nointeract
-    m "[new_name_question]{fast}" nointeract
+    m "[new_name_question!t]{fast}" nointeract
 
 # game/script-topics.rpy:6273
 translate russian penname_loop_922ef3ce:
@@ -16419,7 +16419,7 @@ translate russian monika_sayhappybirthday_cc3cadab_1:
 translate russian monika_sayhappybirthday_098b3189:
 
     # m 1hub "[player] told me that it's your birthday today, so I'd like to wish you a [bday_msg]!"
-    m 1hub "[player] сказал мне, что у тебя сегодня день рождения, так что я от всей души поздравляю тебя ([bday_msg])!"
+    m 1hub "[player] сказал мне, что у тебя сегодня день рождения, так что я от всей души поздравляю тебя ([bday_msg!t])!"
 
 # game/script-topics.rpy:6673
 translate russian monika_sayhappybirthday_609b372f:
@@ -16515,7 +16515,7 @@ translate russian _call_monika_sayhappybirthday_takecounter_28a15692:
 translate russian _call_monika_sayhappybirthday_takecounter_e18ad9ee:
 
     # m 1hub "[bday_msg_capped], [bday_name]!"
-    m 1hub "[bday_msg_capped], [bday_name]!"
+    m 1hub "[bday_msg_capped!t], [bday_name]!"
 
 # game/script-topics.rpy:6711
 translate russian _call_monika_sayhappybirthday_takecounter_4b7c448b:
@@ -17457,7 +17457,7 @@ translate russian monika_daydream_81402bcd:
 translate russian monika_daydream_1e81da4c:
 
     # m 1lkbsa "I was imagining [daydream_quip]"
-    m 1lkbsa "Я представляла[daydream_quip]"
+    m 1lkbsa "Я представляла [daydream_quip!t]"
 
 # game/script-topics.rpy:7027
 translate russian monika_daydream_b06579cc:
@@ -17499,7 +17499,7 @@ translate russian monika_daydream_6c32eb3b:
 translate russian monika_daydream_2f5058c9:
 
     # m 2dktpu "I was just remembering [daydream_quip]"
-    m 2dktpu "Я просто вспомнила[daydream_quip]"
+    m 2dktpu "Я просто вспомнила [daydream_quip!t]"
 
 # game/script-topics.rpy:7036
 translate russian monika_daydream_9f229120:
@@ -22497,13 +22497,13 @@ translate russian monika_breakup_7a8c1666:
 translate russian monika_breakup_f3a9b803:
 
     # m 2eua "[menuOption]{nw}"
-    m 2eua "[menuOption]{nw}"
+    m 2eua "[menuOption!t]{nw}"
 
 # game/script-topics.rpy:8549
 translate russian monika_breakup_912dd85b:
 
     # m "[menuOption]{fast}" nointeract
-    m "[menuOption]{fast}" nointeract
+    m "[menuOption!t]{fast}" nointeract
 
 # game/script-topics.rpy:8553
 translate russian monika_breakup_98782887:
@@ -34713,7 +34713,7 @@ translate russian monika_players_control_b32dde12:
 translate russian monika_players_control_aba07d7f:
 
     # m 5eubla "[line]"
-    m 5eubla "[line]"
+    m 5eubla "[line!t]"
 
 # game/script-topics.rpy:12833
 translate russian monika_players_control_10f5859e:

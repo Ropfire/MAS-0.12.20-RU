@@ -63,7 +63,7 @@ translate russian greeting_back_864d5f43:
 translate russian greeting_back_062e3c97:
 
     # m 1hua "Let's have another lovely [tod] together, alright?"
-    m 1hua "Давай проведём ещё один прекрасный [tod] вместе, хорошо?"
+    m 1hua "Давай проведём [tod!t] вместе, хорошо?"
 
 # game/script-greetings.rpy:377
 translate russian greeting_gooday_00f93205:
@@ -2325,7 +2325,7 @@ translate russian monikaroom_greeting_post_7db879bd:
 translate russian monikaroom_greeting_post_eee50270:
 
     # m 1eua "What shall we do [today], [mas_get_player_nickname()]?"
-    m 1eua "Чем мы будем заниматься [today], [mas_get_player_nickname()]?"
+    m 1eua "Чем мы будем заниматься [today!t], [mas_get_player_nickname()]?"
 
 # game/script-greetings.rpy:1958
 translate russian monikaroom_greeting_post_d664aa3b:
@@ -2631,7 +2631,7 @@ translate russian greeting_japan_a18c76a2:
 translate russian greeting_japan_490e18d6:
 
     # m 3eksdla "Last time I said that I made a mistake..."
-    m 3eksdla "Last time I said that I made a mistake..."
+    m 3eksdla "В прошлый раз, когда я так сказала, я ошиблась..."
 
 # game/script-greetings.rpy:2082
 translate russian greeting_japan_cd967c10:
@@ -2901,7 +2901,7 @@ translate russian greeting_amnesia_2d9cd596:
 translate russian greeting_amnesia_80931e2f:
 
     # extend 1rksdlc "[end_of_line]"
-    extend 1rksdlc "[end_of_line]"
+    extend 1rksdlc "[end_of_line!t]"
 
 # game/script-greetings.rpy:2228
 translate russian greeting_amnesia_9d546d24:
@@ -5133,7 +5133,7 @@ translate russian greeting_back_from_school_sick_5883b84e_1:
 translate russian greeting_back_from_school_sick_440fb209:
 
     # m 6lkc "That's...{w=1}nice to hear."
-    m 6lkc "That's...{w=1}nice to hear."
+    m 6lkc "Это...{w=1} приятно слышать."
 
 # game/script-greetings.rpy:3141
 translate russian greeting_back_from_school_sick_89e4838e:
@@ -5271,7 +5271,7 @@ translate russian greeting_back_from_work_17f7f5c2:
 translate russian greeting_back_from_work_a46fe74f:
 
     # m 1eua "Anyway, I'm glad you're home, [mas_get_player_nickname()]."
-    m 1eua "Anyway, I'm glad you're home, [mas_get_player_nickname()]."
+    m 1eua "В любом случае, я рада, что ты дома, [mas_get_player_nickname()]."
 
 # game/script-greetings.rpy:3216
 translate russian greeting_back_from_work_f8dddb9c:
@@ -5319,7 +5319,7 @@ translate russian greeting_back_from_work_c3c13aa3:
 translate russian greeting_back_from_work_b044fee6:
 
     # m 3tku "Best thing to do after a long day of work, don't you think?"
-    m 3tku "Best thing to do after a long day of work, don't you think?"
+    m 3tku "Лучшее занятие после долгого рабочего дня, не находишь?"
 
 # game/script-greetings.rpy:3229
 translate russian greeting_back_from_work_3772217d:
@@ -5457,7 +5457,7 @@ translate russian greeting_back_from_work_passed_over_e899baa6:
 translate russian greeting_back_from_work_work_late_0f5a48bd:
 
     # m 1lksdlc "Aw, that can really put a damper on things."
-    m 1lksdlc "Aw, that can really put a damper on things."
+    m 1lksdlc "Эх, это правда может подпортить настроение."
 
 # game/script-greetings.rpy:3300
 translate russian greeting_back_from_work_work_late_a9dd5247:

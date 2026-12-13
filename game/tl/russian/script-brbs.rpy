@@ -309,7 +309,7 @@ translate russian monika_idle_shower_callback_01e2a552:
 translate russian monika_idle_shower_callback_ef6f66ae:
 
     # m 7hub "Oh! {w=0.3}I see!"
-    m 7hub "Oh! {w=0.3}I see!"
+    m 7hub "О! {w=0.3}Понятно!"
 
 # game/script-brbs.rpy:433
 translate russian monika_idle_shower_callback_7f8f3301:
@@ -327,7 +327,7 @@ translate russian monika_idle_shower_callback_65ec3015:
 translate russian monika_idle_shower_callback_2ca5e984:
 
     # m 3duu "Sometimes it can be nice just to feel the water rushing over you...{w=0.3}it can be really soothing."
-    m 3duu "Sometimes it can be nice just to feel the water rushing over you...{w=0.3}it can be really soothing."
+    m 3duu "Иногда так приятно просто чувствовать, как вода стекает по тебе...{w=0.3} это действительно успокаивает."
 
 # game/script-brbs.rpy:438
 translate russian monika_idle_shower_callback_5a677e53:

@@ -81,7 +81,7 @@ translate russian mas_updater_rpy_issue_74680220:
 translate russian mas_updater_rpy_issue_83881c61:
 
     # m 3hub "There we go!"
-    m 3hub "There we go!"
+    m 3hub "Вот и готово!"
 
 # game/updater.rpy:858
 translate russian mas_updater_rpy_issue_1d48ad5f:

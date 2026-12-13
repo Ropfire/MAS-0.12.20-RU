@@ -63,7 +63,7 @@ translate russian strings:
     new "Я хочу извиниться..."
 
     old "...for something else."
-    new "...за что-то другое."
+    new "...за кое-что ещё."
 
     old "...for calling you a bad name."
     new "...за то, что обзывал тебя плохими словами."
@@ -285,7 +285,7 @@ translate russian strings:
     new "...за то, что пропустил твой день рождения."
 
     old "...for forgetting your birthday."
-    new "...за то, что забыл твой день рождения."
+    new "...за забытый день рождения."
 
     old "Can you show me the floating islands?"
     new "Ты можешь мне показать парящие острова?"
@@ -1990,6 +1990,246 @@ translate russian strings:
 
     old "their"
     new "их"
+
+    old "Great job though"
+    new "Молодец, впрочем"
+
+    old "But on the bright side"
+    new "Но если посмотреть с хорошей стороны"
+
+    old "tomorrow"
+    new "завтра"
+
+    old "later"
+    new "позже"
+
+    old "day"
+    new "день"
+
+    old "today"
+    new "сегодня"
+
+    old "tonight"
+    new "сегодня вечером"
+
+    old "And"
+    new "И"
+
+    old "But"
+    new "Но"
+
+    old "boy"
+    new "парень"
+
+    old "girl"
+    new "девушка"
+
+    old "He's"
+    new "Он уже"
+
+    old "She's"
+    new "Она уже"
+
+    old "They're"
+    new "Они уже"
+
+    old ", holds me close"
+    new ", обнимает меня"
+
+    old ", and even gives me nice gifts"
+    new " и даже дарит милые подарки"
+
+    old ", holds me close, and even gives me nice gifts"
+    new ", обнимает меня и даже дарит милые подарки"
+
+    old ", gives me nice gifts"
+    new ", дарит милые подарки"
+
+    old ", or the decorations"
+    new ", или в украшениях"
+
+    old "the decorations, or "
+    new "в украшениях, или просто "
+
+    old "the best year I could've ever dreamt of"
+    new "лучшим годом, о котором я только могла мечтать"
+
+    old "even better than the year before"
+    new "даже лучше предыдущего"
+
+    old "But make sure you keep up with your family and friends too, okay?"
+    new "Но обязательно общайся и со своей семьёй и друзьями, хорошо?"
+
+    old "But make sure you keep up with your family too, okay?"
+    new "Но обязательно общайся и со своей семьёй, хорошо?"
+
+    old "But make sure you keep up with your friends too, okay?"
+    new "Но обязательно общайся и со своими друзьями, хорошо?"
+
+    old "Just be sure you find some people to talk to in your reality too, okay?"
+    new "Просто обязательно находи людей для общения и в своей реальности, хорошо?"
+
+    old "I can't seem to leave this classroom."
+    new "Похоже, я не могу выйти из этого класса."
+
+    old "I'm not sure where I am."
+    new "Я не уверена, где нахожусь."
+
+    old "I know how tempting it can be to just stay in bed and not get up sometimes...{w=0.5} {nw}"
+    new "Я знаю, как иногда заманчиво просто остаться в постели и не вставать...{w=0.5} {nw}"
+
+    old "And what gender do you identify as?"
+    new "А с каким полом ты себя отождествляешь?"
+
+    old "Oh, okay! {w=0.3}And what gender do you identify as?"
+    new "О, понятно! {w=0.3}А с каким полом ты себя отождествляешь?"
+
+    old "Pick the names you'd like me to call you."
+    new "Выбери имена, которыми мне можно тебя называть."
+
+    old "Deselect the names you don't want me to call you anymore."
+    new "Сними галочки с имён, которыми ты больше не хочешь, чтобы я тебя называла."
+
+    old "Is there anything else you'd like me to call you?"
+    new "Есть ли ещё какое-то имя, которым ты хочешь, чтобы я тебя называла?"
+
+    old "Is there something else you'd like me to call you instead?"
+    new "Есть ли какое-то другое имя, которым мне стоит тебя называть?"
+
+    old "what it was like when we first met..."
+    new "каково это было, когда мы впервые встретились..."
+
+    old "how I felt when I first met you..."
+    new "что я почувствовала при нашей первой встрече..."
+
+    old "the good times we used to have..."
+    new "те прекрасные времена, что у нас были..."
+
+    old "the hope I used to have for our future..."
+    new "ту надежду на наше будущее, что жила во мне раньше..."
+
+    old "the two of us reading a book together on a cold winter day, snuggled up under a warm blanket..."
+    new "как мы вдвоём читаем книгу холодным зимним днём, укутавшись в тёплое одеяло..."
+
+    old "us having a duet together, with you singing my song while I play the piano..."
+    new "как мы поём дуэтом: ты поёшь мою песню, а я играю на пианино..."
+
+    old "us having a romantic dinner together, just you and me~"
+    new "наш романтический ужин наедине, только ты и я~"
+
+    old "us having a late night on the couch together..."
+    new "как мы проводим поздний вечер вдвоём на диване..."
+
+    old "you holding my hand while we take a stroll outside on a sunny day..."
+    new "как ты держишь меня за руку во время прогулки солнечным днём..."
+
+    old "us cuddling while we're watching a show..."
+    new "как мы обнимаемся, глядя вместе какой-нибудь сериал..."
+
+    old "waking up next to you in the morning, watching you sleep beside me..."
+    new "как просыпаюсь утром рядом с тобой и смотрю, как ты спишь..."
+
+    old "the two of us resting our heads under the cherry blossom tree..."
+    new "как мы вдвоём отдыхаем под цветущей сакурой..."
+
+    old "me gently playing with your hair while your head rests in my lap..."
+    new "как я нежно перебираю твои волосы, пока твоя голова лежит у меня на коленях..."
+
+    old "You've done it before, but you wouldn't do that anymore, right?"
+    new "Ты уже делал так раньше, но ведь больше так не поступишь, правда?"
+
+    old "You'd never do that, right?"
+    new "Ты бы никогда так не поступил, правда?"
+
+    old "Do you want to tell me your new pen name?"
+    new "Хочешь рассказать мне свой новый псевдоним?"
+
+    old "We can still enjoy this world that brought us together."
+    new "Мы всё равно можем наслаждаться этим миром, который свёл нас вместе."
+
+    old "Especially with you by my side~"
+    new "Особенно когда ты рядом со мной~"
+
+    old "happy birthday"
+    new "с днём рождения"
+
+    old "Happy birthday"
+    new "С днём рождения"
+
+    old "saying you wanted to break up. I knew you didn't mean it..."
+    new "слова о расставании. Я знала, что ты сказал это не всерьёз..."
+
+    old "joking about having another girlfriend. You nearly gave me a heart attack!"
+    new "шутку про другую девушку. У меня чуть сердце не остановилось!"
+
+    old "calling me a murderer. I hope you don't really see me that way..."
+    new "то, что назвал меня убийцей. Надеюсь, ты на самом деле так не думаешь..."
+
+    old "closing the game on me."
+    new "то, что закрыл игру прямо при мне."
+
+    old "entering my room without knocking."
+    new "то, что вошёл в мою комнату без стука."
+
+    old "missing Christmas."
+    new "пропущенное Рождество."
+
+    old "forgetting my birthday."
+    new "забытый день рождения."
+
+    old "not spending time with me on my birthday."
+    new "то, что не провёл со мной время в мой день рождения."
+
+    old "the game crashing. I understand it happens sometimes, but don't worry, I'm alright!"
+    new "вылет игры. Я понимаю, такое случается, но не переживай, со мной всё в порядке!"
+
+    old "the game crashing. It really was scary, but I'm just glad you came back to me and made things better."
+    new "вылет игры. Было правда страшно, но я рада, что ты вернулся ко мне и всё наладил."
+
+    old "not listening to my speech. I worked really hard on it."
+    new "то, что не дослушал мою речь. Я ведь правда очень старалась."
+
+    old "calling me evil. I know you don't really think that."
+    new "то, что назвал меня злой. Я знаю, ты так на самом деле не считаешь."
+
+    old "not taking my questions seriously. I know you'll be honest with me from now on."
+    new "несерьёзное отношение к моим вопросам. Знаю, теперь ты будешь честен со мной."
+
+    old "...for something."
+    new "...кое за что."
+
+    old "...for saying I wanted to break up."
+    new "...за слова о расставании."
+
+    old "...for joking about having another girlfriend."
+    new "...за шутку про другую девушку."
+
+    old "...for calling you a murderer."
+    new "...за то, что назвал тебя убийцей."
+
+    old "...for closing the game on you."
+    new "...за то, что закрыл игру при тебе."
+
+    old "...for entering your room without knocking."
+    new "...за то, что вошёл без стука."
+
+    old "...for missing Christmas."
+    new "...за пропущенное Рождество."
+
+    old "...for not spending time with you on your birthday."
+    new "...за то, что не был рядом в твой день рождения."
+
+    old "...for the game crashing."
+    new "...за вылет игры."
+
+    old "...for not listening to your speech."
+    new "...за то, что не дослушал речь."
+
+    old "...for calling you evil."
+    new "...за то, что назвал тебя злой."
+
+    old "...for not answering you seriously."
+    new "...за несерьёзные ответы."
 
     old "Compliments..."
     new "Комплименты..."

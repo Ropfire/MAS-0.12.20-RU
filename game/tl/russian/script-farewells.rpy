@@ -621,7 +621,7 @@ translate russian bye_prompt_sleep_goodnight_kiss_1132fd08:
 translate russian bye_illseeyou_a3e375cf:
 
     # m 1eua "I'll see you [dlg_var], [player]."
-    m 1eua "Увидимся [dlg_var], [player]."
+    m 1eua "Увидимся [dlg_var!t], [player]."
 
 # game/script-farewells.rpy:863
 translate russian bye_illseeyou_cfd66837:

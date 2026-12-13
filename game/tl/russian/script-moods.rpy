@@ -1281,7 +1281,7 @@ translate russian mas_mood_lazy_e29b6b96:
 translate russian mas_mood_lazy_ef39994e:
 
     # m 3hksdlb "[line]"
-    m 3hksdlb "[line]"
+    m 3hksdlb "[line!t]"
 
 # game/script-moods.rpy:534
 translate russian mas_mood_lazy_dc0021d8:
@@ -1779,7 +1779,7 @@ translate russian mas_mood_crying_7a962195:
 translate russian mas_mood_crying_e4fa1999:
 
     # m 3ekd "[line_start] if you do end up crying..."
-    m 3ekd "[line_start] если ты всё же заплачешь..."
+    m 3ekd "[line_start!t] если ты всё же заплачешь..."
 
 # game/script-moods.rpy:739
 translate russian mas_mood_crying_85e34892:

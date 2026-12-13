@@ -219,7 +219,7 @@ translate russian mas_chess_start_chess_dacd03c3:
 translate russian mas_chess_start_chess_52127a00:
 
     # m 3hub "[line_start], you're getting closer and closer to beating me, [player]~"
-    m 3hub "[line_start], ты всё ближе и ближе к тому, чтобы победить меня, [player]~"
+    m 3hub "[line_start!t], ты всё ближе и ближе к тому, чтобы победить меня, [player]~"
 
 # game/chess.rpy:1122
 translate russian mas_chess_start_chess_27c4f439:
@@ -375,7 +375,7 @@ translate russian mas_chess_savegame_save_start_2c941545:
 translate russian mas_chess_savegame_save_start_3cffd949:
 
     # m 1hua "I've saved our game in '[display_file_path]'!"
-    m 1hua "I've saved our game in '[display_file_path]'!"
+    m 1hua "Я сохранила нашу партию в «[display_file_path]»!"
 
 # game/chess.rpy:1321
 translate russian mas_chess_savegame_pgn_explain_27b254e6:
@@ -1149,7 +1149,7 @@ translate russian mas_chess_dlg_quickfile_edited_no_d6e1d522:
 translate russian mas_chess_dlg_quickfile_edited_no_c3c4b6f6:
 
     # m 6ektpc "I forgive you, [player], but please don't do this to me again."
-    m 6ektpc "I forgive you, [player], but please don't do this to me again."
+    m 6ektpc "Я прощаю тебя, [player], но, пожалуйста, больше так со мной не поступай."
 
 # game/chess.rpy:1813
 translate russian mas_chess_dlg_quickfile_edited_no_c55548ad:

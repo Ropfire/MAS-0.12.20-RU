@@ -975,13 +975,13 @@ translate russian mas_fun_fact_I_am_94697ab3:
 translate russian mas_fun_fact_I_am_2ecfe1c0:
 
     # m 1eua "Here's an example."
-    m 1eua "Here's an example."
+    m 1eua "Вот пример."
 
 # game/script-fun-facts.rpy:514
 translate russian mas_fun_fact_I_am_4bd3a339:
 
     # m 2rfb "'{i}Monika! Who's [player]'s loving girlfriend?{/i}'"
-    m 2rfb "'{i}Monika! Who's [player]'s loving girlfriend?{/i}'"
+    m 2rfb "«{i}Моника! Кто любящая девушка для [player]?{/i}»"
 
 # game/script-fun-facts.rpy:515
 translate russian mas_fun_fact_I_am_7debc54b:
@@ -1371,13 +1371,13 @@ translate russian mas_fun_fact_antarctica_brain_f5101612:
 translate russian mas_fun_fact_antarctica_brain_caf38dbb:
 
     # m 3ekd "Even if you don't end up going to Antarctica, your brain can still get pretty messed up if you're isolated all the time, or stay cooped up in one room."
-    m 3ekd "Даже если ты не отправишься в Антарктиду, твой мозг всё равно может сильно запутаться, если ты всё время будешь изолирован или сидить взаперти в одной комнате."
+    m 3ekd "Даже если ты не отправишься в Антарктиду, твой мозг всё равно может сильно запутаться, если ты всё время будешь изолирован или сидеть взаперти в одной комнате."
 
 # game/script-fun-facts.rpy:738
 translate russian mas_fun_fact_antarctica_brain_9b0c0bd2:
 
     # m 3eka "I love being with you [player], and I hope we can keep talking like this long into the future. {w=0.2}[dlg_line]"
-    m 3eka "Мне нравится быть с тобой, [player], и я надеюсь, что мы сможем продолжать говорить так долго в будущем. {w=0.2}[dlg_line]"
+    m 3eka "Мне нравится быть с тобой, [player], и я надеюсь, что мы сможем продолжать общаться ещё очень долго. {w=0.2}[dlg_line!t]"
 
 # game/script-fun-facts.rpy:751
 translate russian mas_fun_fact_cloud_weight_4041bf98:

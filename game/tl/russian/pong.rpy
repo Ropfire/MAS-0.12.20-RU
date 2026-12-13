@@ -147,7 +147,7 @@ translate russian mas_pong_dlg_winner_d2dee365:
 translate russian mas_pong_dlg_winner_3b6c7c7a:
 
     # m 2tku "Aren't you getting tired of letting me win, [player]?"
-    m 2tku "Aren't you getting tired of letting me win, [player]?"
+    m 2tku "Тебе ещё не надоело поддаваться мне, [player]?"
 
 # game/pong.rpy:694
 translate russian mas_pong_dlg_winner_2393e208:

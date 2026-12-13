@@ -207,7 +207,7 @@ translate russian mas_hangman_dlg_game_end_long_5e2797d5:
 translate russian mas_hangman_dlg_game_end_short_05c7b63d:
 
     # m 1eua "[dlg_line]"
-    m 1eua "[dlg_line]"
+    m 1eua "[dlg_line!t]"
 
 translate russian strings:
 

@@ -189,7 +189,7 @@ translate russian mas_apology_generic_14408444:
 translate russian mas_apology_generic_1ed68252:
 
     # m 1eka "Thank you for apologizing for [apology_reason]"
-    m 1eka "Спасибо, что извинился за [apology_reason]"
+    m 1eka "Спасибо, что извинился за [apology_reason!t]"
 
 # game/script-apologies.rpy:227
 translate russian mas_apology_generic_4e51abdd:
