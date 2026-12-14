@@ -1,4 +1,4 @@
-# Monika After Story 0.12.20 RU (`v0.12.20-ru.1`)
+# Monika After Story 0.12.20 RU (`v0.12.20-ru.2`)
 
 Официальная некоммерческая русская локализация **Monika After Story 0.12.20** на нативной архитектуре `game/tl/russian/` с живым переключением **Русский ↔ English** без правки корневых `.rpyc` файлов и без перезапуска игры.
 
@@ -24,9 +24,9 @@
 
 ## Установка
 
-### Вариант 1: `MAS_v0.12.20-ru.1_Universal.zip` (готовый мод поверх чистой DDLC)
+### Вариант 1: `MAS_v0.12.20-ru.2_Universal.zip` (готовый мод поверх чистой DDLC)
 1. Скачайте чистую оригинальную *Doki Doki Literature Club!* (https://ddlc.moe/ — без Steam или поверх распакованной копии).
-2. Распакуйте содержимое `MAS_v0.12.20-ru.1_Universal.zip` в папку игры с заменой файлов.
+2. Распакуйте содержимое `MAS_v0.12.20-ru.2_Universal.zip` в папку игры с заменой файлов.
 3. Запускайте:
    - **Windows:** `DDLC.exe`
    - **Linux / Steam Deck:** `DDLC.sh` (добавьте как стороннюю игру или запускайте нативно в Desktop/Game Mode; права `chmod +x stockfish_8_linux_x64` уже выставлены в архиве)
@@ -36,11 +36,11 @@
      ```
      *(На Apple Silicon M1–M4 для встроенного движка шахмат `stockfish_8_macosx_x64` установите Rosetta 2 командой `softwareupdate --install-rosetta`).*
 
-### Вариант 2: `MAS_v0.12.20-ru.1_LangPack.zip` (поверх установленного EN MAS 0.12.20)
+### Вариант 2: `MAS_v0.12.20-ru.2_LangPack.zip` (поверх установленного EN MAS 0.12.20)
 1. Убедитесь, что у вас чистая версия **MAS 0.12.20**.
 2. Скопируйте папку `game/` из архива в корень игры.
 
-### Вариант 3: `MAS_v0.12.20-ru.1_Android-Pack.zip` (Android / MASL)
+### Вариант 3: `MAS_v0.12.20-ru.2_Android-Pack.zip` (Android / MASL)
 1. Откройте `INSTALL_ANDROID_RU.txt` внутри архива.
 2. Скопируйте `game/tl/russian/` и `game/Submods/00_MAS_RU_Language/` в каталог `game/` вашего MASL.
 

@@ -13,9 +13,9 @@ init -990 python:
             store._mas_ru_submod = store.mas_submod_utils.Submod(
                 author="MAS RU Team",
                 name="MAS RU Language",
-                version="0.12.20.1",
+                version="0.12.20.2",
                 description=(
-                    u"Русская локализация Monika After Story (v0.12.20-ru.1).\n"
+                    u"Русская локализация Monika After Story (v0.12.20-ru.2).\n"
                     u"Мгновенное переключение языков EN <-> RU без перезапуска игры."
                 ),
                 settings_pane="mas_ru_language_pane"
