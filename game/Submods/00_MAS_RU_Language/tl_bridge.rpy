@@ -452,6 +452,68 @@ init 990 python in mas_ru_bridge:
                 elif cid in EN_CONSUMABLES_DISP:
                     cons.disp_name = EN_CONSUMABLES_DISP[cid]
 
+    def cons_disp(consumable):
+        return _to_unicode(renpy.substitute(_to_unicode(getattr(consumable, "disp_name", u""))))
+
+    def cons_finish_line(consumable, get_more):
+        if _is_ru():
+            disp_tl = cons_disp(consumable)
+            if get_more:
+                return u"Пойду возьму ещё порцию («{0}»).".format(disp_tl)
+            return u"Пойду уберу всё со стола."
+        cons_ns = store.mas_consumables
+        dlg_props = consumable.dlg_props
+        container = dlg_props.get(cons_ns.PROP_CONTAINER)
+        obj_ref = dlg_props.get(cons_ns.PROP_OBJ_REF)
+        if container:
+            tpl = "I'm going to get another [container]." if get_more else "I'm going to put this [container] away."
+        elif obj_ref:
+            tpl = "I'm going to get another [obj_ref]." if get_more else "I'm going to put this away."
+        else:
+            tpl = "I'm going to get another one." if get_more else "I'm going to put this away."
+        return renpy.substitute(tpl, {"container": container, "obj_ref": obj_ref})
+
+    def cons_running_out_parts(consumable, amt_left):
+        if _is_ru():
+            disp_tl = cons_disp(consumable)
+            about = u"примерно " if amt_left > 2 else u""
+            return u"", about, u"шт. («{0}»).".format(disp_tl)
+        cons_ns = store.mas_consumables
+        dlg_props = consumable.dlg_props
+        container = dlg_props.get(cons_ns.PROP_CONTAINER)
+        obj_ref = dlg_props.get(cons_ns.PROP_OBJ_REF)
+        plur = "s" if dlg_props.get(cons_ns.PROP_PLUR, False) else ""
+        if container:
+            line_ender = renpy.substitute("[container]s of [consumable.disp_name][plur] left.", {"container": container, "consumable": consumable, "plur": plur})
+        elif obj_ref:
+            line_ender = renpy.substitute("[obj_ref]s of [consumable.disp_name][plur] left.", {"obj_ref": obj_ref, "consumable": consumable, "plur": plur})
+        else:
+            line_ender = renpy.substitute("[consumable.disp_name][plur] left.", {"consumable": consumable, "plur": plur})
+        about = "about " if amt_left > 2 else ""
+        return plur, about, line_ender
+
+    def cons_critical_low_line(consumable):
+        if _is_ru():
+            return u"порция («{0}»).".format(cons_disp(consumable))
+        cons_ns = store.mas_consumables
+        dlg_props = consumable.dlg_props
+        container = dlg_props.get(cons_ns.PROP_CONTAINER)
+        obj_ref = dlg_props.get(cons_ns.PROP_OBJ_REF)
+        if container:
+            return renpy.substitute("[container] of [consumable.disp_name] left.", {"container": container, "consumable": consumable})
+        if obj_ref:
+            return renpy.substitute("[obj_ref] of [consumable.disp_name] left.", {"obj_ref": obj_ref, "consumable": consumable})
+        return renpy.substitute("serving of [consumable.disp_name] left.", {"consumable": consumable})
+
+    def cons_low_list_text(low_cons):
+        if _is_ru():
+            if len(low_cons) == 2:
+                return u"{0} и {1}".format(cons_disp(low_cons[0]), cons_disp(low_cons[1]))
+            return cons_disp(low_cons[0])
+        if len(low_cons) == 2:
+            return "{0} and {1}".format(low_cons[0].disp_name, low_cons[1].disp_name)
+        return low_cons[0].disp_name
+
     def _are_styles_ready():
         style_mgr = getattr(store, "style", None)
         if style_mgr is None:
@@ -1084,6 +1146,11 @@ init 990 python in mas_ru_bridge:
             store.mas_override_label("mas_bookmarks", "mas_ru_bookmarks")
             store.mas_override_label("game_hangman", "mas_ru_game_hangman")
             store.mas_override_label("mas_consumables_generic_get", "mas_ru_consumables_generic_get")
+            store.mas_override_label("mas_consumables_generic_finish_having", "mas_ru_consumables_generic_finish_having")
+            store.mas_override_label("mas_consumables_generic_running_out", "mas_ru_consumables_generic_running_out")
+            store.mas_override_label("mas_consumables_generic_critical_low", "mas_ru_consumables_generic_critical_low")
+            store.mas_override_label("mas_consumables_generic_queued_running_out_dlg", "mas_ru_consumables_generic_queued_running_out_dlg")
+            store.mas_override_label("monika_consumables_check", "mas_ru_consumables_check")
             STATUS_INFO["overrides_registered"] = True
         except Exception as exc:
             _log("mas_override_label registration failed: {0}".format(exc), is_warn=True)
@@ -1386,6 +1453,153 @@ label mas_ru_consumables_generic_get(consumable):
         m 1hua "Back!{w=1.5}{nw}"
     else:
         m 1eua "Okay, what else should we do today?"
+    return
+
+
+label mas_ru_consumables_generic_finish_having(consumable):
+    python:
+        get_more = (
+            consumable.shouldHave()
+            and (consumable.prepable() or (not consumable.prepable() and consumable.hasServing()))
+        )
+        plur = "" if store._preferences.language == "russian" else ("s" if consumable.dlg_props.get(mas_consumables.PROP_PLUR, False) else "")
+        line_starter = mas_ru_bridge.cons_finish_line(consumable, get_more)
+
+    if (not mas_canCheckActiveWindow() or mas_isFocused()) and not store.mas_globals.in_idle_mode:
+        m 1eud "I finished my [consumable.disp_name][plur].{w=0.2} {nw}"
+        extend 1eua "[line_starter]"
+        m 3eua "Hold on a moment."
+    elif store.mas_globals.in_idle_mode or (mas_canCheckActiveWindow() and not mas_isFocused()):
+        m 1esd "Oh, I've finished my [consumable.disp_name][plur].{w=1}{nw}"
+        m 1eua "[line_starter] I'll be right back.{w=1}{nw}"
+
+    $ consumable.acs.keep_on_desk = False
+    call mas_transition_to_emptydesk
+
+    python:
+        renpy.pause(1.0, hard=True)
+        if not get_more:
+            MASConsumable._reset(consumable.consumable_type)
+            consumable.done_cons_until = datetime.datetime.now() + MASConsumable.DEF_DONE_CONS_TD
+        else:
+            consumable.have()
+            consumable.re_serve()
+            if not consumable.prepable():
+                consumable.use()
+        renpy.pause(4.0, hard=True)
+
+    call mas_transition_from_emptydesk("monika 1eua")
+    $ consumable.acs.keep_on_desk = True
+
+    if store.mas_globals.in_idle_mode or (mas_canCheckActiveWindow() and not mas_isFocused()):
+        m 1hua "Back!{w=1.5}{nw}"
+        if (
+            not mas_inEVL("mas_consumables_generic_queued_running_out")
+            and mas_getEV("mas_consumables_generic_queued_running_out").timePassedSinceLastSeen_d(datetime.timedelta(days=7))
+            and len(MASConsumable._getLowCons()) > 0
+        ):
+            $ mas_display_notif(m_name, ("Hey, [player]...",), "Topic Alerts")
+            $ MASEventList.queue("mas_consumables_generic_queued_running_out")
+    elif not get_more and consumable.isCriticalLow() and consumable.should_restock_warn:
+        call mas_consumables_generic_critical_low(consumable=consumable)
+    elif not get_more and consumable.isLow() and consumable.should_restock_warn:
+        call mas_consumables_generic_running_out(consumable=consumable)
+    else:
+        m 1eua "Okay, what else should we do today?"
+    return
+
+
+label mas_ru_consumables_generic_running_out(consumable):
+    $ amt_left = consumable.getStock()
+    m 1euc "By the way, [player]..."
+
+    if amt_left > 0:
+        $ plur, about, line_ender = mas_ru_bridge.cons_running_out_parts(consumable, amt_left)
+        m 3eud "I just wanted to let you know I only have [about][amt_left] [line_ender]"
+        if not renpy.seen_label("mas_consumables_refill_explain"):
+            call mas_consumables_refill_explain
+    else:
+        $ plur = "" if store._preferences.language == "russian" else ("s" if consumable.dlg_props.get(mas_consumables.PROP_PLUR, False) else "")
+        m 3eud "I just wanted to let you know that I'm out of [consumable.disp_name][plur]."
+
+    m 1eka "You wouldn't mind getting some more for me, would you?"
+    return
+
+
+label mas_ru_consumables_generic_critical_low(consumable):
+    $ line_ender = mas_ru_bridge.cons_critical_low_line(consumable)
+    m 1euc "Hey, [player]..."
+    m 3eua "I only have one [line_ender]"
+
+    if not renpy.seen_label("mas_consumables_refill_explain"):
+        call mas_consumables_refill_explain
+
+    m 3eka "Would you mind getting me some more sometime?"
+    m 1hua "Thanks~"
+    return
+
+
+label mas_ru_consumables_generic_queued_running_out_dlg(low_cons):
+    if not low_cons:
+        return
+
+    m 1esc "By the way, [player]..."
+    if len(low_cons) > 2:
+        $ mas_generateShoppingList(low_cons)
+        m 3rksdla "I've been running out of a few things in here..."
+        m 3eua "So I hope you don't mind, but I left you a list of things in the characters folder."
+        $ them = u"их" if store._preferences.language == "russian" else "them"
+    else:
+        $ items_running_out_of = mas_ru_bridge.cons_low_list_text(low_cons)
+        m 3rksdla "I'm running out of [items_running_out_of]."
+        $ them = u"ещё немного" if store._preferences.language == "russian" else "some more"
+
+    if not renpy.seen_label("mas_consumables_refill_explain"):
+        call mas_consumables_refill_explain
+
+    m 1eka "You wouldn't mind getting [them] for me, would you?"
+
+    python:
+        for cons in low_cons:
+            cons.flagRestockWarn()
+    return
+
+
+label mas_ru_consumables_check:
+    $ low_cons = MASConsumable._getLowCons()
+
+    if len(low_cons) < 2 and random.random() > 0.5:
+        if not low_cons:
+            m 3eua "Oh{w=0.1}, I'm not running out of anything at the moment, [player]...{w=0.3}{nw}"
+            extend 3hua "but I'll be sure to let you know if I do~"
+        else:
+            $ items_running_out_of = mas_ru_bridge.cons_low_list_text(low_cons)
+            m 3rusdlb "Oh{w=0.1}, glad you asked!"
+            m 1rksdla "I've been running out of [items_running_out_of]."
+            m 1eka "I'd appreciate if you could get some for me~"
+        return
+
+    m 1rtd "Umm...{w=0.3}{nw}"
+    extend 3eua "let me check.{w=0.2}.{w=0.2}.{w=0.2}{nw}"
+
+    call mas_transition_to_emptydesk
+    pause 5.0
+    call mas_transition_from_emptydesk("monika 1eua")
+
+    m 1hub "Back!"
+
+    if len(low_cons) > 2:
+        $ mas_generateShoppingList(low_cons)
+        m 3rksdla "I'm actually running out of a few things..."
+        m 3eua "I hope you don't mind, but I left you a list of things in the characters folder."
+        m 1eka "You wouldn't mind getting them for me, would you?"
+    elif len(low_cons) > 0:
+        $ items_running_out_of = mas_ru_bridge.cons_low_list_text(low_cons)
+        m 3rksdla "I'm running out of [items_running_out_of]."
+        m 1eka "You wouldn't mind getting some more for me, would you?"
+    else:
+        m 3eua "I'm not running out of anything at the moment, [player]...{w=0.3}{nw}"
+        extend 3hua "but I'll be sure to let you know if I do~"
     return
 
 
