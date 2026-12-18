@@ -718,6 +718,9 @@ init 990 python in mas_ru_bridge:
     # 3a. Global Cyrillic input support for literal allow= parameters [C6]
     _orig_renpy_input = renpy.input
     _orig_mas_input = getattr(store, "mas_input", None)
+    _raw_input_depth = [0]
+    _ASCII_LOWER = u"abcdefghijklmnopqrstuvwxyz"
+    _ASCII_UPPER = u"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
     def _expand_allow_cyrillic(allow):
         if not _is_ru() or allow is None:
@@ -735,16 +738,45 @@ init 990 python in mas_ru_bridge:
             extra += "".join(ch for ch in CYR_UPPER if ch not in allow_u)
         return allow_u + extra
 
+    def _expand_widget_allow_cyrillic(allow):
+        """
+        Expand full Latin alphabetic `allow` masks on screen `Input` widgets
+        (such as main-menu `screen name_input`, which bypasses renpy.input/mas_input).
+        Leaves raw inputs, numeric/alphanumeric masks, and partial character sets untouched.
+        """
+        if not _is_ru() or allow is None or _raw_input_depth[0] > 0:
+            return allow
+        allow_u = _to_unicode(allow)
+        for d in u"0123456789":
+            if d in allow_u:
+                return allow
+        has_lower = all(ch in allow_u for ch in _ASCII_LOWER)
+        has_upper = all(ch in allow_u for ch in _ASCII_UPPER)
+        if not (has_lower or has_upper):
+            return allow
+        extra = u""
+        if has_upper:
+            extra += u"".join(ch for ch in CYR_UPPER if ch not in allow_u)
+        if has_lower:
+            extra += u"".join(ch for ch in CYR_LOWER if ch not in allow_u)
+        if not extra:
+            return allow_u
+        return allow_u + extra
+
     def _raw_renpy_input(prompt, default="", allow=None, exclude="{}", length=None, with_none=None, pixel_width=None):
-        return _orig_renpy_input(
-            prompt,
-            default=default,
-            allow=allow,
-            exclude=exclude,
-            length=length,
-            with_none=with_none,
-            pixel_width=pixel_width,
-        )
+        _raw_input_depth[0] += 1
+        try:
+            return _orig_renpy_input(
+                prompt,
+                default=default,
+                allow=allow,
+                exclude=exclude,
+                length=length,
+                with_none=with_none,
+                pixel_width=pixel_width,
+            )
+        finally:
+            _raw_input_depth[0] -= 1
 
     def _ru_renpy_input(prompt, default="", allow=None, exclude="{}", length=None, with_none=None, pixel_width=None):
         return _orig_renpy_input(
@@ -778,6 +810,47 @@ init 990 python in mas_ru_bridge:
 
         store.mas_input = _ru_mas_input
         STATUS_INFO["hooks_applied"].append("mas_input")
+
+    try:
+        import renpy.display.behavior as _r_behavior
+    except Exception:
+        _r_behavior = None
+
+    _r_input_cls = getattr(_r_behavior, "Input", None) if _r_behavior is not None else None
+    if _r_input_cls is not None and not getattr(_r_input_cls, "_mas_ru_allow_patched", False):
+        _orig_input_init = _r_input_cls.__init__
+        _orig_input_event = _r_input_cls.event
+
+        def _sync_input_widget_allow(widget):
+            if getattr(widget, "_mas_ru_raw_input", False):
+                return
+            base = getattr(widget, "_mas_ru_base_allow", None)
+            if base is None:
+                return
+            widget.allow = _expand_widget_allow_cyrillic(base)
+
+        def _ru_input_init(self, *args, **kwargs):
+            rv = _orig_input_init(self, *args, **kwargs)
+            try:
+                self._mas_ru_raw_input = _raw_input_depth[0] > 0
+                self._mas_ru_base_allow = getattr(self, "allow", None)
+                _sync_input_widget_allow(self)
+            except Exception:
+                pass
+            return rv
+
+        def _ru_input_event(self, ev, x, y, st):
+            try:
+                if getattr(self, "editable", False):
+                    _sync_input_widget_allow(self)
+            except Exception:
+                pass
+            return _orig_input_event(self, ev, x, y, st)
+
+        _r_input_cls.__init__ = _ru_input_init
+        _r_input_cls.event = _ru_input_event
+        _r_input_cls._mas_ru_allow_patched = True
+        STATUS_INFO["hooks_applied"].append("renpy.display.behavior.Input")
 
     # 3b. Games lookup by translated/untranslated prompt, display_name, or eventlabel [C3]
     if hasattr(store, "mas_games") and hasattr(store.mas_games, "getGameEVByPrompt"):
