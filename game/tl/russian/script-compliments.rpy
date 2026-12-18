@@ -1899,7 +1899,7 @@ translate russian strings:
 
     # script-compliments.rpy:365
     old "You make me want to better myself too, [m_name]."
-    new "Благодаря тебе у меня тоже появляется желание становиться лучше, [m_name]."
+    new "Благодаря тебе у меня тоже появляется желание становиться лучше, [m_name!t]."
 
     # script-compliments.rpy:365
     old "I'll always be proud of you."
@@ -1979,7 +1979,7 @@ translate russian strings:
 
     # script-compliments.rpy:537
     old "You mean everything to me, [m_name]."
-    new "Ты для меня всё, [m_name]!"
+    new "Ты для меня всё, [m_name!t]!"
 
     # script-compliments.rpy:577
     old "I'll visit you every day to see your wonderful smile."
@@ -2227,7 +2227,7 @@ translate russian strings:
 
     # script-compliments.rpy:1078
     old "Sure, [m_name]!"
-    new "Конечно, [m_name]!"
+    new "Конечно, [m_name!t]!"
 
     # script-compliments.rpy:1078
     old "Not right now."
@@ -2247,11 +2247,11 @@ translate russian strings:
 
     # script-compliments.rpy:1173
     old "[m_name], you've already made me the happiest I've ever been."
-    new "[m_name], ты уже сделала меня самым счастливым."
+    new "[m_name!t], ты уже сделала меня самым счастливым."
 
     # script-compliments.rpy:1173
     old "I appreciate it, [m_name]."
-    new "Я ценю это, [m_name]."
+    new "Я ценю это, [m_name!t]."
 
     # script-compliments.rpy:1173
     old "Oh, you certainly amuse me alright..."
@@ -2263,7 +2263,7 @@ translate russian strings:
 
     # script-compliments.rpy:1218
     old "You're really special to me, [m_name]!"
-    new "Ты действительно для меня особенная, [m_name]!"
+    new "Ты действительно для меня особенная, [m_name!t]!"
 
     # script-compliments.rpy:1218
     old "You're the sweetest girl I've ever met!"

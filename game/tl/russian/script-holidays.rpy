@@ -9805,11 +9805,11 @@ translate russian strings:
 
     # script-holidays.rpy:2868
     old "Merry Christmas, [m_name]."
-    new "С рождеством, [m_name]."
+    new "С рождеством, [m_name!t]."
 
     # script-holidays.rpy:3275
     old "I love you, [m_name]."
-    new "Я люблю тебя, [m_name]."
+    new "Я люблю тебя, [m_name!t]."
 
     # script-holidays.rpy:4431
     old "I would love that."
@@ -9821,5 +9821,5 @@ translate russian strings:
 
     # script-holidays.rpy:7640
     old "Make a wish, [m_name]..."
-    new "Загадай желание, [m_name]..."
+    new "Загадай желание, [m_name!t]..."
 

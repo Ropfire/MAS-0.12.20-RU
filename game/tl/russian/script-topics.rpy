@@ -49857,7 +49857,7 @@ translate russian strings:
 
     # script-topics.rpy:2790
     old "Come here, [m_name]."
-    new "Иди ко мне, [m_name]."
+    new "Иди ко мне, [m_name!t]."
 
     # script-topics.rpy:3867
     old "We'll be together forever!"
@@ -50037,7 +50037,7 @@ translate russian strings:
 
     # script-topics.rpy:5163
     old "Don't worry [m_name]. I'm here."
-    new "Не волнуйся, [m_name]. Я рядом."
+    new "Не волнуйся, [m_name!t]. Я рядом."
 
     # script-topics.rpy:5163
     old "{i}Hug Monika.{/i}"

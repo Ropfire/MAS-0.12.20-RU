@@ -3717,7 +3717,7 @@ translate russian strings:
 
     # script-story-events.rpy:1343
     old "Calm down, [m_name]. You're safe now."
-    new "Успокойся, [m_name]. Теперь ты в безопасности."
+    new "Успокойся, [m_name!t]. Теперь ты в безопасности."
 
     # script-story-events.rpy:1386
     old "The game crashed."

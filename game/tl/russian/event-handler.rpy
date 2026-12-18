@@ -23,7 +23,7 @@ translate russian strings:
 
     # event-handler.rpy:3324
     old "Hey, [m_name]..."
-    new "Эй, [m_name]..."
+    new "Эй, [m_name!t]..."
 
     # event-handler.rpy:3326
     old "Repeat conversation"

@@ -69,7 +69,7 @@ translate russian monika_affection_nickname_yes_f7c70d64:
 translate russian monika_affection_nickname_yes_1a0ad0e7:
 
     # m 3eka "But that's okay. I like '[m_name]' anyway."
-    m 3eka "Но всё в порядке. Мне нравится имя «[m_name]» в любом случае."
+    m 3eka "Но всё в порядке. Мне нравится имя «[m_name!t]» в любом случае."
 
 # game/script-affection.rpy:2867
 translate russian monika_affection_nickname_yes_bc96da2a:
@@ -207,7 +207,7 @@ translate russian monika_affection_nickname_yes_neutral_accept_34a6a2c4:
 translate russian monika_affection_nickname_yes_neutral_accept_4b20d57a:
 
     # m 3hua "From now on, you can call me '[m_name].'"
-    m 3hua "С этого момента ты можешь звать меня «[m_name]»."
+    m 3hua "С этого момента ты можешь звать меня «[m_name!t]»."
 
 # game/script-affection.rpy:2921
 translate russian monika_affection_nickname_yes_neutral_accept_19428ff1:
@@ -1451,7 +1451,7 @@ translate russian strings:
 
     # script-affection.rpy:3014
     old "Sure, [m_name]."
-    new "Конечно, [m_name]."
+    new "Конечно, [m_name!t]."
 
     # script-affection.rpy:3106
     old "So what do you want me to call you?"
